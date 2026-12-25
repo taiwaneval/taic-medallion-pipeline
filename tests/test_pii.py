@@ -238,3 +238,67 @@ def test_scan_public_record_allows_clean_redacted_metadata() -> None:
         ],
     }
     scan_public_record_for_pii(clean)
+
+
+@pytest.mark.parametrize(
+    ("rid", "json_path"),
+    [
+        (
+            "abc12302-1234-4567-89ab-cdef01234567",
+            "resources_json_revision/abc/123/02-1234-4567-89ab-cdef01234567.json",
+        ),
+        (
+            "fedcba09-8765-4321-0123-456789abcdef",
+            "resources_json_revision/fed/cba/09-8765-4321-0123-456789abcdef.json",
+        ),
+        (
+            "01234504-2228-9111-1234-567890123456",
+            "resources_json_revision/012/345/04-2228-9111-1234-567890123456.json",
+        ),
+    ],
+)
+def test_truncated_uuid_suffix_in_json_path_and_resource_key_is_preserved(
+    rid: str, json_path: str
+) -> None:
+    resource_key = rid[6:]
+    detail = _synthetic_detail()
+    detail["resources"] = [
+        {
+            "rid": rid,
+            "name": "合成資源",
+            "file_format": "JSON",
+            "size": 512,
+            "hash": "0212345678abcdef0123456789abcdef01234567",
+            "json_path": json_path,
+            "json_size": 256,
+            "token_count": 100,
+            "queue_status": "done",
+            "queue_retry_count": 0,
+        }
+    ]
+
+    sanitized = sanitize_dataset_info(detail)
+    assert sanitized["resources"][0]["json_path"] == json_path
+    assert redact_text(resource_key) == resource_key
+    scan_public_record_for_pii({"resource_key": resource_key, "json_path": json_path})
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "02-1234-5678-1234",
+        "0912-3456-7890-1234-567890123456",
+        "02-1234-4567-89ab-cdef01234567-0912-345-678",
+        "resources_json_revision/abc/123/02-1234-4567-89ab-cdef01234567.json 0912-345-678",
+        "prefix02-1234-4567-89ab-cdef01234567",
+        "https://example.gov.tw/dataset?phone=02-2345-6789",
+    ],
+)
+def test_non_truncated_uuid_phone_shapes_still_fail_closed(text: str) -> None:
+    with pytest.raises(PiiLeakError):
+        scan_public_record_for_pii(text)
+
+
+def test_redact_text_preserves_truncated_uuid_but_redacts_adjacent_phone() -> None:
+    raw = "檔案 02-1234-4567-89ab-cdef01234567.json 請洽 0912-345-678"
+    assert redact_text(raw) == "檔案 02-1234-4567-89ab-cdef01234567.json 請洽 [REDACTED_PHONE]"
