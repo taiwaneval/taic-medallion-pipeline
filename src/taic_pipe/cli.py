@@ -10,6 +10,8 @@ import typer
 
 from taic_pipe import __version__
 from taic_pipe.bronze import catalog, local_ingest
+from taic_pipe.gold import telemetry
+from taic_pipe.pii import PiiLeakError
 
 app = typer.Typer(
     name="taic-pipe",
@@ -22,6 +24,12 @@ bronze_app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(bronze_app, name="bronze")
+gold_app = typer.Typer(
+    name="gold",
+    help="Gold layer public Parquet and telemetry commands.",
+    no_args_is_help=True,
+)
+app.add_typer(gold_app, name="gold")
 
 
 @app.callback()
@@ -203,6 +211,164 @@ def ingest_local_command(
             f"chunks={totals['chunks_rows']} "
             f"chars={totals['total_chars']} "
             f"errors={totals['parse_statuses'].get('error', 0)}"
+        )
+
+
+@gold_app.command("build-telemetry")
+def build_telemetry_command(
+    bronze_dir: Annotated[
+        Path,
+        typer.Option(
+            "--bronze-dir",
+            exists=True,
+            file_okay=False,
+            readable=True,
+            help="Directory holding sanitized bronze catalog state files.",
+        ),
+    ] = catalog.DEFAULT_STATE_DIR,
+    output_dir: Annotated[
+        Path,
+        typer.Option(
+            "--output-dir",
+            help="Directory to receive the 3 Parquet tables and telemetry.json.",
+        ),
+    ] = telemetry.DEFAULT_OUTPUT_DIR,
+    jul_census: Annotated[
+        Path | None,
+        typer.Option(
+            "--jul-census",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help="Optional 2026-07-26 census-aggregates.json input.",
+        ),
+    ] = None,
+    jul_candidates: Annotated[
+        Path | None,
+        typer.Option(
+            "--jul-candidates",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help="Optional 2026-07-26 candidate-sources.json input.",
+        ),
+    ] = None,
+    oct_catalog: Annotated[
+        Path | None,
+        typer.Option(
+            "--oct-catalog",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help="Optional 2026-10-11 taic-catalog-full.json input.",
+        ),
+    ] = None,
+    previous_bronze_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--previous-bronze-dir",
+            exists=True,
+            file_okay=False,
+            readable=True,
+            help="Optional previous bronze catalog directory for resource-level diffs.",
+        ),
+    ] = None,
+    local_manifest: Annotated[
+        Path | None,
+        typer.Option(
+            "--local-manifest",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+            help="Optional TAI-691 snapshot manifest (ID + hash only) for read-only lag calc.",
+        ),
+    ] = None,
+    snapshot_date: Annotated[
+        str | None,
+        typer.Option(
+            "--snapshot-date",
+            help="Optional YYYY-MM-DD override for the latest bronze snapshot date.",
+        ),
+    ] = None,
+    json_summary: Annotated[
+        bool,
+        typer.Option("--json-summary", help="Print the validation summary as JSON."),
+    ] = False,
+) -> None:
+    """Build and validate datasets.parquet, resources.parquet, changes.parquet, telemetry.json."""
+    try:
+        report = telemetry.build_telemetry(
+            bronze_dir=bronze_dir,
+            output_dir=output_dir,
+            jul_census_path=jul_census,
+            jul_candidates_path=jul_candidates,
+            oct_catalog_path=oct_catalog,
+            previous_bronze_dir=previous_bronze_dir,
+            local_manifest_path=local_manifest,
+            snapshot_date=snapshot_date,
+        )
+    except (telemetry.TelemetryError, PiiLeakError) as exc:
+        typer.echo(f"Telemetry build failed: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    if json_summary:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        arts = report["artifacts"]
+        typer.echo(
+            f"as_of={report['as_of']} "
+            f"datasets={arts['datasets.parquet']['row_count']} "
+            f"resources={arts['resources.parquet']['row_count']} "
+            f"changes={arts['changes.parquet']['row_count']} "
+            f"telemetry_bytes={report['telemetry_size_bytes']} "
+            f"sha256={report['telemetry_sha256'][:12]} "
+            f"pii={report['pii_scan']}"
+        )
+
+
+@gold_app.command("validate-telemetry")
+def validate_telemetry_command(
+    telemetry_dir: Annotated[
+        Path,
+        typer.Option(
+            "--telemetry-dir",
+            exists=True,
+            file_okay=False,
+            readable=True,
+            help="Directory containing the 3 Parquet tables and telemetry.json.",
+        ),
+    ] = telemetry.DEFAULT_OUTPUT_DIR,
+    expected_telemetry_sha256: Annotated[
+        str | None,
+        typer.Option(
+            "--expected-telemetry-sha256",
+            help="Optional pinned SHA-256 hex digest for telemetry.json.",
+        ),
+    ] = None,
+    json_summary: Annotated[
+        bool,
+        typer.Option("--json-summary", help="Print the validation report as JSON."),
+    ] = False,
+) -> None:
+    """Validate row counts, SHA-256 checksums, reconciliation, and PII scan."""
+    try:
+        report = telemetry.validate_telemetry_bundle(
+            telemetry_dir,
+            expected_telemetry_sha256=expected_telemetry_sha256,
+        )
+    except (telemetry.TelemetryError, PiiLeakError) as exc:
+        typer.echo(f"Telemetry validation failed: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    if json_summary:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        typer.echo(
+            f"valid={report['valid']} "
+            f"as_of={report['as_of']} "
+            f"telemetry_bytes={report['telemetry_size_bytes']} "
+            f"sha256={report['telemetry_sha256'][:12]} "
+            f"pii={report['pii_scan']}"
         )
 
 
