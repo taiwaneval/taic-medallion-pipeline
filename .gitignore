@@ -3,10 +3,14 @@
 .env.*
 !.env.example
 
-# Local archives, DuckDB, and corpus data (never commit)
+# Local archives, DuckDB, SQLite, and corpus data (never commit)
 *.zip
+*.zst
 *.duckdb
 *.duckdb.wal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.parquet
 data/
 archive/
