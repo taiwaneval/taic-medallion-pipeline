@@ -9,7 +9,7 @@ from typing import Annotated
 import typer
 
 from taic_pipe import __version__
-from taic_pipe.bronze import catalog
+from taic_pipe.bronze import catalog, local_ingest
 
 app = typer.Typer(
     name="taic-pipe",
@@ -135,6 +135,74 @@ def sync_catalog_command(
             f"pending={summary['detail_pending_count']} "
             f"resources={summary['resource_count']} "
             f"local_lag=({lag_summary})"
+        )
+
+
+@bronze_app.command("ingest-local")
+def ingest_local_command(
+    archive_root: Annotated[
+        Path,
+        typer.Option(
+            "--archive-root",
+            help="Directory containing taic-YYYYMMDD.zip archives.",
+        ),
+    ] = local_ingest.DEFAULT_ARCHIVE_ROOT,
+    catalog_dir: Annotated[
+        Path,
+        typer.Option(
+            "--catalog-dir",
+            help="Directory containing sanitized TAI-689 catalog JSON files.",
+        ),
+    ] = local_ingest.DEFAULT_CATALOG_DIR,
+    output_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--output-dir",
+            help=(
+                "Local SSD output directory for Parquet/DuckDB/manifest "
+                f"(defaults to ${local_ingest.LOCAL_DB_ROOT_ENV} or local/taic_duckdb)."
+            ),
+        ),
+    ] = None,
+    streaming_threshold_bytes: Annotated[
+        int,
+        typer.Option(
+            "--streaming-threshold-bytes",
+            min=1,
+            help="Use ijson streaming fallback at or above this member byte size.",
+        ),
+    ] = local_ingest.LARGE_FILE_THRESHOLD_BYTES,
+    json_summary: Annotated[
+        bool,
+        typer.Option("--json-summary", help="Print the pure-stats ingest report as JSON."),
+    ] = False,
+) -> None:
+    """Stream local TAIC snapshot zips into SSD DuckDB/Parquet and a zero-content manifest."""
+    try:
+        report = local_ingest.ingest_local_snapshots(
+            archive_root=archive_root,
+            catalog_dir=catalog_dir,
+            output_dir=output_dir,
+            streaming_threshold_bytes=streaming_threshold_bytes,
+            progress=None if json_summary else local_ingest.emit_progress_stderr,
+        )
+    except local_ingest.LocalOnlyError as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    except local_ingest.LocalIngestError as exc:
+        typer.echo(f"Local ingest failed: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    if json_summary:
+        typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        totals = report["totals"]
+        typer.echo(
+            f"snapshots={len(report['snapshots'])} "
+            f"resources={totals['resources_rows']} "
+            f"chunks={totals['chunks_rows']} "
+            f"chars={totals['total_chars']} "
+            f"errors={totals['parse_statuses'].get('error', 0)}"
         )
 
 
