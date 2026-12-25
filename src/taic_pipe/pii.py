@@ -100,10 +100,16 @@ _FORBIDDEN_KEY_EXACT: Final[frozenset[str]] = frozenset(
     }
 )
 
-# UUIDs and 30–64 char hex digests (resource keys, rid, SHA-1, SHA-256) are masked
-# out before phone/ID matching so all-digit segments are never corrupted or flagged.
+# UUIDs, TAIC's truncated `2-4-4-4-12` UUID suffix (`rid[6:]` / `json_path` stem),
+# and 30–64 char hex digests (SHA-1, SHA-256) are masked out before phone/ID
+# matching so digit segments inside identifiers are never corrupted or flagged.
 _UUID_PATTERN: Final = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+    re.IGNORECASE,
+)
+_TRUNCATED_UUID_SUFFIX_PATTERN: Final = re.compile(
+    r"(?<![A-Za-z0-9-])[0-9a-f]{2}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+    r"(?![A-Za-z0-9-])",
     re.IGNORECASE,
 )
 _HEX_DIGEST_PATTERN: Final = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{30,64}(?![0-9a-fA-F])")
@@ -154,6 +160,7 @@ def _mask_protected_tokens(text: str) -> tuple[str, list[tuple[str, str]]]:
         return token
 
     masked = _UUID_PATTERN.sub(_stash, text)
+    masked = _TRUNCATED_UUID_SUFFIX_PATTERN.sub(_stash, masked)
     masked = _HEX_DIGEST_PATTERN.sub(_stash, masked)
     return masked, saved
 
