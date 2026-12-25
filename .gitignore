@@ -1,0 +1,26 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local archives, DuckDB, and corpus data (never commit)
+*.zip
+*.duckdb
+*.duckdb.wal
+*.parquet
+data/
+archive/
+local/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# OS / editor
+.DS_Store
