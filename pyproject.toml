@@ -1,0 +1,62 @@
+[project]
+name = "taic-pipe"
+version = "0.1.0"
+description = "TAIC public catalog telemetry pipeline and local analysis toolkit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Calvin Ku" }]
+dependencies = [
+    "duckdb>=1.1",
+    "httpx>=0.27",
+    "huggingface-hub>=0.25",
+    "polars>=1.0",
+    "pyarrow>=17",
+    "pydantic>=2,<3",
+    "typer>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/taiwaneval/taic-medallion-pipeline"
+Repository = "https://github.com/taiwaneval/taic-medallion-pipeline"
+Issues = "https://github.com/taiwaneval/taic-medallion-pipeline/issues"
+
+[project.scripts]
+taic-pipe = "taic_pipe.cli:main"
+
+[project.optional-dependencies]
+# Reserved for TAI-703 through TAI-707 local analysis scripts so research-only
+# dependencies stay isolated from the core catalog pipeline.
+analysis = []
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/taic_pipe"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "TID"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
