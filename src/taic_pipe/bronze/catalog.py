@@ -13,6 +13,7 @@ never persisted.
 from __future__ import annotations
 
 import datetime as dt
+import gzip
 import hashlib
 import json
 import os
@@ -674,7 +675,14 @@ def compute_snapshot_diff(
 
 
 def _load_local_manifest(path: Path) -> tuple[str, dict[str, str | None]]:
-    raw_bytes = path.read_bytes()
+    file_bytes = path.read_bytes()
+    if path.suffix.lower() == ".gz" or file_bytes.startswith(b"\x1f\x8b"):
+        try:
+            raw_bytes = gzip.decompress(file_bytes)
+        except (OSError, EOFError) as exc:
+            raise CatalogParseError(f"Local manifest is not valid gzip data: {path}") from exc
+    else:
+        raw_bytes = file_bytes
     manifest_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     try:
         decoded = json.loads(raw_bytes.decode("utf-8"))

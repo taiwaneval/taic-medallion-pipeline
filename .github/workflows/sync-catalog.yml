@@ -1,0 +1,277 @@
+name: TAIC Catalog Daily Sync (TAI-693)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync mode: daily (incremental) or backfill (capped batch)"
+        required: false
+        default: daily
+        type: choice
+        options:
+          - daily
+          - backfill
+      max_requests:
+        description: "Optional cap on dataset.info requests (blank = all pending/changed)"
+        required: false
+        default: ""
+        type: string
+      publish:
+        description: "Set true to publish to HF and telemetry branch; false for dry-run"
+        required: false
+        default: true
+        type: boolean
+  # 60-day inactivity note: GitHub disables scheduled workflows on public repos
+  # after 60 days without repository activity. Daily commits pushed to the
+  # `telemetry` branch provide repo activity; operators should still verify
+  # schedules remain enabled if GitHub tracks default-branch (`main`) commits.
+  #
+  # Cron stays disabled until workflow_dispatch verification and final approval:
+  # schedule:
+  #   - cron: "0 19 * * *"  # 03:00 UTC+8 (Asia/Taipei) daily
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: taic-catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_REPO_ID: taiwaneval/taic-telemetry
+      TELEMETRY_BRANCH: telemetry
+      LAG_THRESHOLD: "0.05"
+      REMOVAL_COUNT_THRESHOLD: "10"
+      REMOVAL_TOKEN_RATIO_THRESHOLD: "0.01"
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install core dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Resolve run parameters
+        id: params
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_MAX_REQUESTS: ${{ inputs.max_requests }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import os
+          from zoneinfo import ZoneInfo
+
+          event_name = os.environ["EVENT_NAME"]
+          mode = os.environ.get("INPUT_MODE") or "daily"
+          raw_max = (os.environ.get("INPUT_MAX_REQUESTS") or "").strip()
+          if raw_max:
+              val = int(raw_max)
+              if val < 0:
+                  raise SystemExit("max_requests must be >= 0")
+              max_req = str(val)
+          elif mode == "backfill":
+              max_req = "100"
+          else:
+              max_req = ""
+
+          if event_name == "schedule":
+              publish = "true"
+          else:
+              publish = "true" if os.environ.get("INPUT_PUBLISH", "true").lower() == "true" else "false"
+
+          snapshot_date = dt.datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"mode={mode}\n")
+              fh.write(f"max_requests={max_req}\n")
+              fh.write(f"publish={publish}\n")
+              fh.write(f"snapshot_date={snapshot_date}\n")
+          PY
+
+      - name: Download previous gold artifacts and manifest from Hugging Face
+        id: download_hf
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p work/prev_gold work/manifest work/prev_bronze work/curr_bronze work/next_gold work/publish
+          uv run python - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import HfApi
+          from huggingface_hub.utils import EntryNotFoundError
+
+          repo_id = os.environ["HF_REPO_ID"]
+          token = os.environ.get("HF_TOKEN") or None
+          api = HfApi(token=token)
+          prev_gold = Path("work/prev_gold")
+          manifest_dir = Path("work/manifest")
+
+          for filename in ("datasets.parquet", "resources.parquet", "changes.parquet", "telemetry.json"):
+              downloaded = api.hf_hub_download(
+                  repo_id=repo_id,
+                  repo_type="dataset",
+                  filename=filename,
+              )
+              shutil.copy2(downloaded, prev_gold / filename)
+
+          manifest_present = "false"
+          try:
+              downloaded_manifest = api.hf_hub_download(
+                  repo_id=repo_id,
+                  repo_type="dataset",
+                  filename="local_snapshot_manifest.json.gz",
+              )
+              shutil.copy2(downloaded_manifest, manifest_dir / "local_snapshot_manifest.json.gz")
+              manifest_present = "true"
+          except EntryNotFoundError:
+              print("local_snapshot_manifest.json.gz not found on HF; lag calculation skipped.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"manifest_present={manifest_present}\n")
+          PY
+
+      - name: Hydrate previous bronze state from validated gold bundle
+        id: hydrate
+        run: |
+          uv run taic-pipe publish hydrate-bronze \
+            --gold-dir work/prev_gold \
+            --bronze-dir work/prev_bronze
+          cp -R work/prev_bronze/. work/curr_bronze/
+
+      - name: Sync TAIC public catalog (<= 1 req/s, circuit breaker enabled)
+        id: sync
+        env:
+          MAX_REQUESTS: ${{ steps.params.outputs.max_requests }}
+          MANIFEST_PRESENT: ${{ steps.download_hf.outputs.manifest_present }}
+        run: |
+          args=(--rate-limit 1.0 --state-dir work/curr_bronze)
+          if [ -n "$MAX_REQUESTS" ]; then
+            args+=(--max-requests "$MAX_REQUESTS")
+          fi
+          if [ "$MANIFEST_PRESENT" = "true" ]; then
+            args+=(--local-manifest work/manifest/local_snapshot_manifest.json.gz)
+          fi
+          uv run taic-pipe bronze sync-catalog "${args[@]}"
+
+      - name: Build and validate daily gold tables (append-only carry-forward)
+        id: build
+        env:
+          SNAPSHOT_DATE: ${{ steps.params.outputs.snapshot_date }}
+          MANIFEST_PRESENT: ${{ steps.download_hf.outputs.manifest_present }}
+        run: |
+          args=(
+            --prev-gold-dir work/prev_gold
+            --prev-bronze-dir work/prev_bronze
+            --curr-bronze-dir work/curr_bronze
+            --output-dir work/next_gold
+            --snapshot-date "$SNAPSHOT_DATE"
+          )
+          if [ "$MANIFEST_PRESENT" = "true" ]; then
+            args+=(--local-manifest work/manifest/local_snapshot_manifest.json.gz)
+          fi
+          uv run taic-pipe publish build-daily "${args[@]}"
+          uv run taic-pipe gold validate-telemetry --telemetry-dir work/next_gold
+
+      - name: Project and validate removals_log.json
+        id: removals
+        run: |
+          uv run taic-pipe publish removals \
+            --gold-dir work/next_gold \
+            --output work/publish/removals_log.json
+
+      - name: Publish artifacts atomically to Hugging Face
+        id: publish_hf
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DO_PUBLISH: ${{ steps.params.outputs.publish }}
+          MANIFEST_PRESENT: ${{ steps.download_hf.outputs.manifest_present }}
+        run: |
+          args=(
+            --gold-dir work/next_gold
+            --removals-path work/publish/removals_log.json
+            --repo-id "$HF_REPO_ID"
+            --no-upload-manifest-gz
+          )
+          if [ "$MANIFEST_PRESENT" = "true" ]; then
+            args+=(--manifest-gz work/manifest/local_snapshot_manifest.json.gz)
+          fi
+          if [ "$DO_PUBLISH" != "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run taic-pipe publish hf "${args[@]}"
+
+      - name: Publish telemetry.json and removals_log.json to telemetry branch
+        id: publish_git
+        env:
+          DO_PUBLISH: ${{ steps.params.outputs.publish }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=(
+            --gold-dir work/next_gold
+            --removals-path work/publish/removals_log.json
+            --branch "$TELEMETRY_BRANCH"
+            --remote origin
+          )
+          if [ "$DO_PUBLISH" != "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run taic-pipe publish git-branch "${args[@]}"
+
+      - name: Check lag and removal anomaly alerts
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DO_PUBLISH: ${{ steps.params.outputs.publish }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          args=(
+            --telemetry-path work/next_gold/telemetry.json
+            --removals-path work/publish/removals_log.json
+            --repo "$REPO_NAME"
+            --lag-threshold "$LAG_THRESHOLD"
+            --removal-count-threshold "$REMOVAL_COUNT_THRESHOLD"
+            --removal-token-ratio-threshold "$REMOVAL_TOKEN_RATIO_THRESHOLD"
+          )
+          if [ "$DO_PUBLISH" != "true" ]; then
+            args+=(--dry-run)
+          fi
+          uv run taic-pipe publish check-alerts "${args[@]}"
+
+      - name: Notify GitHub Issue on failure or circuit breaker
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_NAME: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          REMOVALS_OUTCOME: ${{ steps.removals.outcome }}
+          HF_OUTCOME: ${{ steps.publish_hf.outcome }}
+          GIT_OUTCOME: ${{ steps.publish_git.outcome }}
+        run: |
+          args=(
+            --repo "$REPO_NAME"
+            --failure-message "workflow failed (sync=$SYNC_OUTCOME, build=$BUILD_OUTCOME, removals=$REMOVALS_OUTCOME, hf=$HF_OUTCOME, git=$GIT_OUTCOME); run=$RUN_URL"
+          )
+          if [ -f work/prev_gold/telemetry.json ]; then
+            args+=(--telemetry-path work/prev_gold/telemetry.json)
+          fi
+          uv run taic-pipe publish check-alerts "${args[@]}"
