@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "ticket": "TAI-703",
+  "reusable_by": ["TAI-705"],
+  "as_of": "2026-12-26",
+  "reorganization_date": "2023-08-22",
+  "former_parent_agency": "行政院環境保護署",
+  "official_sources": [
+    {
+      "name": "環境部主管法規共用系統（組織法彙整）",
+      "url": "https://law.moenv.gov.tw/",
+      "summary": "2023-08-22 施行環境部及所屬四署一院相關組織法"
+    },
+    {
+      "name": "環境部全球資訊網",
+      "url": "https://www.moenv.gov.tw/",
+      "summary": "本部與所屬機關（構）架構核對"
+    },
+    {
+      "name": "TAIC 公開目錄快照 (TAI-689)",
+      "url": "https://taic.moda.gov.tw/",
+      "summary": "data/bronze/catalog/datasets.json (8,232 資料集, 422 不重複 org_name)"
+    }
+  ],
+  "agencies": [
+    {
+      "org_name": "環境部",
+      "role": "headquarters",
+      "tier": "部本部",
+      "gov_type": "CENTRAL",
+      "legal_basis": "環境部組織法",
+      "present_in_catalog": true,
+      "summary": "目錄中有 513 筆資料集、14,037 筆資源；標題內含「化學物質」(13)、「化學物質管理署」(1)、「國家環境研究院」(1)、「環境保護署」(4)，顯示部分所屬機關與舊署資料在 TAIC 目錄中被歸戶至本部。"
+    },
+    {
+      "org_name": "環境部氣候變遷署",
+      "role": "subordinate_agency",
+      "tier": "三級機關",
+      "gov_type": "CENTRAL",
+      "legal_basis": "環境部氣候變遷署組織法",
+      "present_in_catalog": true,
+      "summary": "目錄中有獨立 org_name（1 筆資料集、3 筆資源，皆 ogdl-1.0）。"
+    },
+    {
+      "org_name": "環境部資源循環署",
+      "role": "subordinate_agency",
+      "tier": "三級機關",
+      "gov_type": "CENTRAL",
+      "legal_basis": "環境部資源循環署組織法",
+      "present_in_catalog": false,
+      "summary": "TAIC 目錄無獨立 org_name，亦未在任何資料集標題中出現該署全稱。"
+    },
+    {
+      "org_name": "環境部化學物質管理署",
+      "role": "subordinate_agency",
+      "tier": "三級機關",
+      "gov_type": "CENTRAL",
+      "legal_basis": "環境部化學物質管理署組織法",
+      "present_in_catalog": true,
+      "summary": "目錄中有獨立 org_name（2 筆資料集、29 筆資源，皆 ogdl-1.0）；另有 1 筆標題含該署名稱之資料集被歸戶於「環境部」。"
+    },
+    {
+      "org_name": "環境部環境管理署",
+      "role": "subordinate_agency",
+      "tier": "三級機關",
+      "gov_type": "CENTRAL",
+      "legal_basis": "環境部環境管理署組織法",
+      "present_in_catalog": false,
+      "summary": "TAIC 目錄無獨立 org_name，亦未在任何資料集標題中出現該署全稱。"
+    },
+    {
+      "org_name": "國家環境研究院",
+      "role": "subordinate_institution",
+      "tier": "三級機構",
+      "gov_type": "CENTRAL",
+      "legal_basis": "國家環境研究院組織法",
+      "present_in_catalog": false,
+      "summary": "TAIC 目錄無獨立 org_name；「環境部」名下有 1 筆資料集標題提及「國家環境研究院」。"
+    }
+  ],
+  "excluded_agencies": [
+    {
+      "org_name": "臺北市政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "臺北市政府環境保護局內湖垃圾焚化廠",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局所屬機構"
+    },
+    {
+      "org_name": "臺北市政府環境保護局北投垃圾焚化廠",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局所屬機構"
+    },
+    {
+      "org_name": "臺北市政府環境保護局木柵垃圾焚化廠",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局所屬機構"
+    },
+    {
+      "org_name": "臺北市政府環境保護局環保稽查大隊",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局所屬機構"
+    },
+    {
+      "org_name": "嘉義市政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "屏東縣政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（縣所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "新竹市環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "桃園市政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "臺中市政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "高雄市政府環境保護局",
+      "gov_type": "LOCAL",
+      "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+    },
+    {
+      "org_name": "資源規劃司",
+      "gov_type": "CENTRAL",
+      "reason": "依目錄標題（國防部性別平等會議紀錄）確認為國防部內部單位，非環境部"
+    },
+    {
+      "org_name": "綜合規劃司",
+      "gov_type": "CENTRAL",
+      "reason": "依目錄標題（內政部施政方針／施政計畫／公共藝術審議會設置要點等）確認為內政部內部單位，非環境部"
+    }
+  ]
+}
