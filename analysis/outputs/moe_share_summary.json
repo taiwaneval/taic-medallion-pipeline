@@ -1,0 +1,1097 @@
+{
+  "schema_version": 1,
+  "ticket": "TAI-703",
+  "as_of": "2026-12-26",
+  "latest_snapshot_id": "20261224",
+  "official_tokenizer_status": "官方口徑未知",
+  "archive_root": "/Volumes/WD18T/taic",
+  "byte_identical_pairs": [
+    {
+      "from_snapshot_id": "20260824",
+      "to_snapshot_id": "20260826",
+      "member_count": 30134,
+      "same_zip_container_sha256": false
+    }
+  ],
+  "tokenizers": {
+    "gemma3": {
+      "repo_id": "google/gemma-3-12b-it",
+      "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "vocab_size": 262145,
+      "tokenizer_json_sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+      "add_special_tokens": false,
+      "chunk_level_sum": true
+    },
+    "qwen38": {
+      "repo_id": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "vocab_size": 248077,
+      "tokenizer_json_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+      "add_special_tokens": false,
+      "chunk_level_sum": true
+    }
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "20260824",
+      "archive_filename": "taic-20260824.zip",
+      "snapshot_zip_sha256": "ef5a7011170c7fd44ab2c122a5fa518557daa8b70da3c9d004a9ad70bfbb95f5",
+      "sha256sums_verified": true,
+      "file_count": 30134,
+      "uncompressed_bytes": 4588410874,
+      "matched_catalog_count": 29605,
+      "unmatched_catalog_count": 529,
+      "catalog_match_ratio": 0.982445,
+      "parse_ok_count": 30134,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 29456,
+      "analyzable_nonempty_ratio": 0.9775,
+      "sovereign_chars": 1290257027,
+      "ogdl_chars": 732642105
+    },
+    {
+      "snapshot_id": "20260826",
+      "archive_filename": "taic-20260826.zip",
+      "snapshot_zip_sha256": "374456886aa9dd757c929ed7ae8dd8b9677059f869b267deae8bd0400548b43a",
+      "sha256sums_verified": true,
+      "file_count": 30134,
+      "uncompressed_bytes": 4588410874,
+      "matched_catalog_count": 29605,
+      "unmatched_catalog_count": 529,
+      "catalog_match_ratio": 0.982445,
+      "parse_ok_count": 30134,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 29456,
+      "analyzable_nonempty_ratio": 0.9775,
+      "sovereign_chars": 1290257027,
+      "ogdl_chars": 732642105
+    },
+    {
+      "snapshot_id": "20260925",
+      "archive_filename": "taic-20260925.zip",
+      "snapshot_zip_sha256": "98fb87ce49c4cf529634fbf94205d7a42c53c4311a1f5b82f6900a8039fd771d",
+      "sha256sums_verified": true,
+      "file_count": 33413,
+      "uncompressed_bytes": 4967215839,
+      "matched_catalog_count": 32880,
+      "unmatched_catalog_count": 533,
+      "catalog_match_ratio": 0.984048,
+      "parse_ok_count": 33413,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 32735,
+      "analyzable_nonempty_ratio": 0.979708,
+      "sovereign_chars": 1431853568,
+      "ogdl_chars": 757097817
+    },
+    {
+      "snapshot_id": "20261011",
+      "archive_filename": "taic-20261011.zip",
+      "snapshot_zip_sha256": "d89bb43056d4dbdc65280ff4a1d641956c41ec3954f4734c1c2e1d35dbb7f4cd",
+      "sha256sums_verified": true,
+      "file_count": 36837,
+      "uncompressed_bytes": 5674781454,
+      "matched_catalog_count": 36105,
+      "unmatched_catalog_count": 732,
+      "catalog_match_ratio": 0.980129,
+      "parse_ok_count": 36837,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 36146,
+      "analyzable_nonempty_ratio": 0.981242,
+      "sovereign_chars": 1562911790,
+      "ogdl_chars": 925495407
+    },
+    {
+      "snapshot_id": "20261020",
+      "archive_filename": "taic-20261020.zip",
+      "snapshot_zip_sha256": "920ddec1f8d7650e6e7ba8bb0bd40579d843530101fb2af80f33b484ce7e51f5",
+      "sha256sums_verified": true,
+      "file_count": 41436,
+      "uncompressed_bytes": 7936102420,
+      "matched_catalog_count": 40715,
+      "unmatched_catalog_count": 721,
+      "catalog_match_ratio": 0.9826,
+      "parse_ok_count": 41436,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 40739,
+      "analyzable_nonempty_ratio": 0.983179,
+      "sovereign_chars": 2610847571,
+      "ogdl_chars": 925495407
+    },
+    {
+      "snapshot_id": "20261224",
+      "archive_filename": "taic-20261224.zip",
+      "snapshot_zip_sha256": "461a82684c73febd474e8f94846337574e9063313cfd7d5cc2d5530b31d0bea2",
+      "sha256sums_verified": true,
+      "file_count": 57744,
+      "uncompressed_bytes": 13135853657,
+      "matched_catalog_count": 57744,
+      "unmatched_catalog_count": 0,
+      "catalog_match_ratio": 1.0,
+      "parse_ok_count": 57744,
+      "parse_error_count": 0,
+      "analyzable_nonempty_count": 56886,
+      "analyzable_nonempty_ratio": 0.985141,
+      "sovereign_chars": 5088911057,
+      "ogdl_chars": 984524220
+    }
+  ],
+  "missing_from_1224": {
+    "count": 822,
+    "official_token_sum": 71534191,
+    "moe_official_token_sum": 18489604,
+    "by_queue_status": {
+      "completed": 651,
+      "null": 171
+    },
+    "by_license": {
+      "ogdl-1.0": 158,
+      "taic-sovereign-only": 664
+    },
+    "top_orgs": [
+      {
+        "org_name": "國家發展委員會",
+        "count": 429,
+        "official_tokens": 31624545
+      },
+      {
+        "org_name": "國防部海軍司令部",
+        "count": 158,
+        "official_tokens": 2481542
+      },
+      {
+        "org_name": "環境部",
+        "count": 80,
+        "official_tokens": 18489604
+      },
+      {
+        "org_name": "勞動部勞動及職業安全衛生研究所",
+        "count": 61,
+        "official_tokens": 9013786
+      },
+      {
+        "org_name": "屏東縣",
+        "count": 25,
+        "official_tokens": 534942
+      },
+      {
+        "org_name": "宜蘭縣",
+        "count": 21,
+        "official_tokens": 331107
+      },
+      {
+        "org_name": "交通部",
+        "count": 17,
+        "official_tokens": 8089812
+      },
+      {
+        "org_name": "財政部",
+        "count": 16,
+        "official_tokens": 57429
+      },
+      {
+        "org_name": "中央銀行",
+        "count": 13,
+        "official_tokens": 400201
+      },
+      {
+        "org_name": "行政院",
+        "count": 2,
+        "official_tokens": 511223
+      }
+    ]
+  },
+  "agency_mapping": {
+    "schema_version": 1,
+    "ticket": "TAI-703",
+    "reusable_by": [
+      "TAI-705"
+    ],
+    "as_of": "2026-12-26",
+    "reorganization_date": "2023-08-22",
+    "former_parent_agency": "行政院環境保護署",
+    "official_sources": [
+      {
+        "name": "環境部主管法規共用系統（組織法彙整）",
+        "url": "https://law.moenv.gov.tw/",
+        "summary": "2023-08-22 施行環境部及所屬四署一院相關組織法"
+      },
+      {
+        "name": "環境部全球資訊網",
+        "url": "https://www.moenv.gov.tw/",
+        "summary": "本部與所屬機關（構）架構核對"
+      },
+      {
+        "name": "TAIC 公開目錄快照 (TAI-689)",
+        "url": "https://taic.moda.gov.tw/",
+        "summary": "data/bronze/catalog/datasets.json (8,232 資料集, 422 不重複 org_name)"
+      }
+    ],
+    "agencies": [
+      {
+        "org_name": "環境部",
+        "role": "headquarters",
+        "tier": "部本部",
+        "gov_type": "CENTRAL",
+        "legal_basis": "環境部組織法",
+        "present_in_catalog": true,
+        "summary": "目錄中有 513 筆資料集、14,037 筆資源；標題內含「化學物質」(13)、「化學物質管理署」(1)、「國家環境研究院」(1)、「環境保護署」(4)，顯示部分所屬機關與舊署資料在 TAIC 目錄中被歸戶至本部。"
+      },
+      {
+        "org_name": "環境部氣候變遷署",
+        "role": "subordinate_agency",
+        "tier": "三級機關",
+        "gov_type": "CENTRAL",
+        "legal_basis": "環境部氣候變遷署組織法",
+        "present_in_catalog": true,
+        "summary": "目錄中有獨立 org_name（1 筆資料集、3 筆資源，皆 ogdl-1.0）。"
+      },
+      {
+        "org_name": "環境部資源循環署",
+        "role": "subordinate_agency",
+        "tier": "三級機關",
+        "gov_type": "CENTRAL",
+        "legal_basis": "環境部資源循環署組織法",
+        "present_in_catalog": false,
+        "summary": "TAIC 目錄無獨立 org_name，亦未在任何資料集標題中出現該署全稱。"
+      },
+      {
+        "org_name": "環境部化學物質管理署",
+        "role": "subordinate_agency",
+        "tier": "三級機關",
+        "gov_type": "CENTRAL",
+        "legal_basis": "環境部化學物質管理署組織法",
+        "present_in_catalog": true,
+        "summary": "目錄中有獨立 org_name（2 筆資料集、29 筆資源，皆 ogdl-1.0）；另有 1 筆標題含該署名稱之資料集被歸戶於「環境部」。"
+      },
+      {
+        "org_name": "環境部環境管理署",
+        "role": "subordinate_agency",
+        "tier": "三級機關",
+        "gov_type": "CENTRAL",
+        "legal_basis": "環境部環境管理署組織法",
+        "present_in_catalog": false,
+        "summary": "TAIC 目錄無獨立 org_name，亦未在任何資料集標題中出現該署全稱。"
+      },
+      {
+        "org_name": "國家環境研究院",
+        "role": "subordinate_institution",
+        "tier": "三級機構",
+        "gov_type": "CENTRAL",
+        "legal_basis": "國家環境研究院組織法",
+        "present_in_catalog": false,
+        "summary": "TAIC 目錄無獨立 org_name；「環境部」名下有 1 筆資料集標題提及「國家環境研究院」。"
+      }
+    ],
+    "excluded_agencies": [
+      {
+        "org_name": "臺北市政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "臺北市政府環境保護局內湖垃圾焚化廠",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局所屬機構"
+      },
+      {
+        "org_name": "臺北市政府環境保護局北投垃圾焚化廠",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局所屬機構"
+      },
+      {
+        "org_name": "臺北市政府環境保護局木柵垃圾焚化廠",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局所屬機構"
+      },
+      {
+        "org_name": "臺北市政府環境保護局環保稽查大隊",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局所屬機構"
+      },
+      {
+        "org_name": "嘉義市政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "屏東縣政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（縣所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "新竹市環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "桃園市政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "臺中市政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "高雄市政府環境保護局",
+        "gov_type": "LOCAL",
+        "reason": "地方政府環保局（直轄市所屬，非中央環境部所屬機關）"
+      },
+      {
+        "org_name": "資源規劃司",
+        "gov_type": "CENTRAL",
+        "reason": "依目錄標題（國防部性別平等會議紀錄）確認為國防部內部單位，非環境部"
+      },
+      {
+        "org_name": "綜合規劃司",
+        "gov_type": "CENTRAL",
+        "reason": "依目錄標題（內政部施政方針／施政計畫／公共藝術審議會設置要點等）確認為內政部內部單位，非環境部"
+      }
+    ]
+  },
+  "cross_tab_20261224": [
+    {
+      "denominator": "all",
+      "moe_scope": "hq_only",
+      "dedup": "before_dedup",
+      "file_count_total": 57744,
+      "file_count_moe": 13957,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 5,
+      "char_total": 6142933813,
+      "char_moe": 3156208159,
+      "char_share": 0.513795,
+      "char_unwrapped_total": 6135864213,
+      "char_unwrapped_moe": 3155827039,
+      "char_unwrapped_share": 0.514325,
+      "official_total": 6415405272,
+      "official_moe": 3505021284,
+      "official_share": 0.546344,
+      "gemma3_raw_total": 4607876401,
+      "gemma3_raw_moe": 2375164995,
+      "gemma3_raw_share": 0.515458,
+      "gemma3_unwrapped_total": 4607821973,
+      "gemma3_unwrapped_moe": 2375110567,
+      "gemma3_unwrapped_share": 0.515452,
+      "qwen38_raw_total": 4411872833,
+      "qwen38_raw_moe": 2262027389,
+      "qwen38_raw_share": 0.512714,
+      "qwen38_unwrapped_total": 4411832066,
+      "qwen38_unwrapped_moe": 2261986622,
+      "qwen38_unwrapped_share": 0.512709
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_only",
+      "dedup": "after_content_dedup",
+      "file_count_total": 53844,
+      "file_count_moe": 13942,
+      "cross_org_dup_groups_with_moe": 4,
+      "official_null_count": 5,
+      "char_total": 6004774861,
+      "char_moe": 3155591695,
+      "char_share": 0.525514,
+      "char_unwrapped_total": 5998070727,
+      "char_unwrapped_moe": 3155210919,
+      "char_unwrapped_share": 0.526038,
+      "official_total": 6286788186,
+      "official_moe": 3504180683,
+      "official_share": 0.557388,
+      "gemma3_raw_total": 4510180692,
+      "gemma3_raw_moe": 2374504615,
+      "gemma3_raw_share": 0.526477,
+      "gemma3_unwrapped_total": 4510126320,
+      "gemma3_unwrapped_moe": 2374450243,
+      "gemma3_unwrapped_share": 0.526471,
+      "qwen38_raw_total": 4317084693,
+      "qwen38_raw_moe": 2261407307,
+      "qwen38_raw_share": 0.523827,
+      "qwen38_unwrapped_total": 4317043968,
+      "qwen38_unwrapped_moe": 2261366582,
+      "qwen38_unwrapped_share": 0.523823
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "before_dedup",
+      "file_count_total": 57744,
+      "file_count_moe": 13989,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 5,
+      "char_total": 6142933813,
+      "char_moe": 3160153556,
+      "char_share": 0.514437,
+      "char_unwrapped_total": 6135864213,
+      "char_unwrapped_moe": 3159762633,
+      "char_unwrapped_share": 0.514966,
+      "official_total": 6415405272,
+      "official_moe": 3508019998,
+      "official_share": 0.546812,
+      "gemma3_raw_total": 4607876401,
+      "gemma3_raw_moe": 2377538467,
+      "gemma3_raw_share": 0.515973,
+      "gemma3_unwrapped_total": 4607821973,
+      "gemma3_unwrapped_moe": 2377484039,
+      "gemma3_unwrapped_share": 0.515967,
+      "qwen38_raw_total": 4411872833,
+      "qwen38_raw_moe": 2264376356,
+      "qwen38_raw_share": 0.513246,
+      "qwen38_unwrapped_total": 4411832066,
+      "qwen38_unwrapped_moe": 2264335589,
+      "qwen38_unwrapped_share": 0.513242
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "after_content_dedup",
+      "file_count_total": 53844,
+      "file_count_moe": 13957,
+      "cross_org_dup_groups_with_moe": 4,
+      "official_null_count": 5,
+      "char_total": 6004774861,
+      "char_moe": 3157196098,
+      "char_share": 0.525781,
+      "char_unwrapped_total": 5998070727,
+      "char_unwrapped_moe": 3156811567,
+      "char_unwrapped_share": 0.526304,
+      "official_total": 6286788186,
+      "official_moe": 3505283994,
+      "official_share": 0.557564,
+      "gemma3_raw_total": 4510180692,
+      "gemma3_raw_moe": 2375388302,
+      "gemma3_raw_share": 0.526673,
+      "gemma3_unwrapped_total": 4510126320,
+      "gemma3_unwrapped_moe": 2375333930,
+      "gemma3_unwrapped_share": 0.526667,
+      "qwen38_raw_total": 4317084693,
+      "qwen38_raw_moe": 2262283232,
+      "qwen38_raw_share": 0.52403,
+      "qwen38_unwrapped_total": 4317043968,
+      "qwen38_unwrapped_moe": 2262242507,
+      "qwen38_unwrapped_share": 0.524026
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_only",
+      "dedup": "before_dedup",
+      "file_count_total": 42560,
+      "file_count_moe": 13925,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 5,
+      "char_total": 5088911057,
+      "char_moe": 3156054984,
+      "char_share": 0.620183,
+      "char_unwrapped_total": 5083631068,
+      "char_unwrapped_moe": 3155673888,
+      "char_unwrapped_share": 0.620752,
+      "official_total": 5460745599,
+      "official_moe": 3504969313,
+      "official_share": 0.641848,
+      "gemma3_raw_total": 3858729910,
+      "gemma3_raw_moe": 2375109964,
+      "gemma3_raw_share": 0.615516,
+      "gemma3_unwrapped_total": 3858675482,
+      "gemma3_unwrapped_moe": 2375055536,
+      "gemma3_unwrapped_share": 0.615511,
+      "qwen38_raw_total": 3684449063,
+      "qwen38_raw_moe": 2261980391,
+      "qwen38_raw_share": 0.613926,
+      "qwen38_unwrapped_total": 3684408296,
+      "qwen38_unwrapped_moe": 2261939624,
+      "qwen38_unwrapped_share": 0.613922
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_only",
+      "dedup": "after_content_dedup",
+      "file_count_total": 41466,
+      "file_count_moe": 13910,
+      "cross_org_dup_groups_with_moe": 4,
+      "official_null_count": 5,
+      "char_total": 5068122687,
+      "char_moe": 3155438520,
+      "char_share": 0.622605,
+      "char_unwrapped_total": 5062903717,
+      "char_unwrapped_moe": 3155057768,
+      "char_unwrapped_share": 0.623172,
+      "official_total": 5437610492,
+      "official_moe": 3504128712,
+      "official_share": 0.644424,
+      "gemma3_raw_total": 3842561306,
+      "gemma3_raw_moe": 2374449584,
+      "gemma3_raw_share": 0.617934,
+      "gemma3_unwrapped_total": 3842506934,
+      "gemma3_unwrapped_moe": 2374395212,
+      "gemma3_unwrapped_share": 0.617929,
+      "qwen38_raw_total": 3668806848,
+      "qwen38_raw_moe": 2261360309,
+      "qwen38_raw_share": 0.616375,
+      "qwen38_unwrapped_total": 3668766123,
+      "qwen38_unwrapped_moe": 2261319584,
+      "qwen38_unwrapped_share": 0.616371
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "before_dedup",
+      "file_count_total": 42560,
+      "file_count_moe": 13925,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 5,
+      "char_total": 5088911057,
+      "char_moe": 3156054984,
+      "char_share": 0.620183,
+      "char_unwrapped_total": 5083631068,
+      "char_unwrapped_moe": 3155673888,
+      "char_unwrapped_share": 0.620752,
+      "official_total": 5460745599,
+      "official_moe": 3504969313,
+      "official_share": 0.641848,
+      "gemma3_raw_total": 3858729910,
+      "gemma3_raw_moe": 2375109964,
+      "gemma3_raw_share": 0.615516,
+      "gemma3_unwrapped_total": 3858675482,
+      "gemma3_unwrapped_moe": 2375055536,
+      "gemma3_unwrapped_share": 0.615511,
+      "qwen38_raw_total": 3684449063,
+      "qwen38_raw_moe": 2261980391,
+      "qwen38_raw_share": 0.613926,
+      "qwen38_unwrapped_total": 3684408296,
+      "qwen38_unwrapped_moe": 2261939624,
+      "qwen38_unwrapped_share": 0.613922
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "after_content_dedup",
+      "file_count_total": 41466,
+      "file_count_moe": 13910,
+      "cross_org_dup_groups_with_moe": 4,
+      "official_null_count": 5,
+      "char_total": 5068122687,
+      "char_moe": 3155438520,
+      "char_share": 0.622605,
+      "char_unwrapped_total": 5062903717,
+      "char_unwrapped_moe": 3155057768,
+      "char_unwrapped_share": 0.623172,
+      "official_total": 5437610492,
+      "official_moe": 3504128712,
+      "official_share": 0.644424,
+      "gemma3_raw_total": 3842561306,
+      "gemma3_raw_moe": 2374449584,
+      "gemma3_raw_share": 0.617934,
+      "gemma3_unwrapped_total": 3842506934,
+      "gemma3_unwrapped_moe": 2374395212,
+      "gemma3_unwrapped_share": 0.617929,
+      "qwen38_raw_total": 3668806848,
+      "qwen38_raw_moe": 2261360309,
+      "qwen38_raw_share": 0.616375,
+      "qwen38_unwrapped_total": 3668766123,
+      "qwen38_unwrapped_moe": 2261319584,
+      "qwen38_unwrapped_share": 0.616371
+    }
+  ],
+  "cross_tab_20261020": [
+    {
+      "denominator": "all",
+      "moe_scope": "hq_only",
+      "dedup": "before_dedup",
+      "file_count_total": 41436,
+      "file_count_moe": 4321,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 722,
+      "char_total": 3784669872,
+      "char_moe": 970504162,
+      "char_share": 0.25643,
+      "char_unwrapped_total": 3778786175,
+      "char_unwrapped_moe": 970371446,
+      "char_unwrapped_share": 0.256794,
+      "official_total": 3605186219,
+      "official_moe": 1089142272,
+      "official_share": 0.302104,
+      "gemma3_raw_total": 2806913075,
+      "gemma3_raw_moe": 741094812,
+      "gemma3_raw_share": 0.264025,
+      "gemma3_unwrapped_total": 2806896626,
+      "gemma3_unwrapped_moe": 741078367,
+      "gemma3_unwrapped_share": 0.264021,
+      "qwen38_raw_total": 2697945003,
+      "qwen38_raw_moe": 705527775,
+      "qwen38_raw_share": 0.261506,
+      "qwen38_unwrapped_total": 2697932674,
+      "qwen38_unwrapped_moe": 705515449,
+      "qwen38_unwrapped_share": 0.261502
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_only",
+      "dedup": "after_content_dedup",
+      "file_count_total": 38052,
+      "file_count_moe": 4321,
+      "cross_org_dup_groups_with_moe": 1,
+      "official_null_count": 607,
+      "char_total": 3654557023,
+      "char_moe": 970504162,
+      "char_share": 0.26556,
+      "char_unwrapped_total": 3649012895,
+      "char_unwrapped_moe": 970371446,
+      "char_unwrapped_share": 0.265927,
+      "official_total": 3486094926,
+      "official_moe": 1089142275,
+      "official_share": 0.312425,
+      "gemma3_raw_total": 2714169128,
+      "gemma3_raw_moe": 741094812,
+      "gemma3_raw_share": 0.273047,
+      "gemma3_unwrapped_total": 2714152679,
+      "gemma3_unwrapped_moe": 741078367,
+      "gemma3_unwrapped_share": 0.273042,
+      "qwen38_raw_total": 2607892893,
+      "qwen38_raw_moe": 705527775,
+      "qwen38_raw_share": 0.270536,
+      "qwen38_unwrapped_total": 2607880564,
+      "qwen38_unwrapped_moe": 705515449,
+      "qwen38_unwrapped_share": 0.270532
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "before_dedup",
+      "file_count_total": 41436,
+      "file_count_moe": 4353,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 722,
+      "char_total": 3784669872,
+      "char_moe": 974449559,
+      "char_share": 0.257473,
+      "char_unwrapped_total": 3778786175,
+      "char_unwrapped_moe": 974307040,
+      "char_unwrapped_share": 0.257836,
+      "official_total": 3605186219,
+      "official_moe": 1092140986,
+      "official_share": 0.302936,
+      "gemma3_raw_total": 2806913075,
+      "gemma3_raw_moe": 743468284,
+      "gemma3_raw_share": 0.26487,
+      "gemma3_unwrapped_total": 2806896626,
+      "gemma3_unwrapped_moe": 743451839,
+      "gemma3_unwrapped_share": 0.264866,
+      "qwen38_raw_total": 2697945003,
+      "qwen38_raw_moe": 707876742,
+      "qwen38_raw_share": 0.262376,
+      "qwen38_unwrapped_total": 2697932674,
+      "qwen38_unwrapped_moe": 707864416,
+      "qwen38_unwrapped_share": 0.262373
+    },
+    {
+      "denominator": "all",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "after_content_dedup",
+      "file_count_total": 38052,
+      "file_count_moe": 4336,
+      "cross_org_dup_groups_with_moe": 1,
+      "official_null_count": 607,
+      "char_total": 3654557023,
+      "char_moe": 972108565,
+      "char_share": 0.265999,
+      "char_unwrapped_total": 3649012895,
+      "char_unwrapped_moe": 971972094,
+      "char_unwrapped_share": 0.266366,
+      "official_total": 3486094926,
+      "official_moe": 1090245586,
+      "official_share": 0.312741,
+      "gemma3_raw_total": 2714169128,
+      "gemma3_raw_moe": 741978499,
+      "gemma3_raw_share": 0.273372,
+      "gemma3_unwrapped_total": 2714152679,
+      "gemma3_unwrapped_moe": 741962054,
+      "gemma3_unwrapped_share": 0.273368,
+      "qwen38_raw_total": 2607892893,
+      "qwen38_raw_moe": 706403700,
+      "qwen38_raw_share": 0.270871,
+      "qwen38_unwrapped_total": 2607880564,
+      "qwen38_unwrapped_moe": 706391374,
+      "qwen38_unwrapped_share": 0.270868
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_only",
+      "dedup": "before_dedup",
+      "file_count_total": 26704,
+      "file_count_moe": 4289,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 1,
+      "char_total": 2610847571,
+      "char_moe": 970350987,
+      "char_share": 0.371661,
+      "char_unwrapped_total": 2606641459,
+      "char_unwrapped_moe": 970218295,
+      "char_unwrapped_share": 0.37221,
+      "official_total": 2719304449,
+      "official_moe": 1089090301,
+      "official_share": 0.400503,
+      "gemma3_raw_total": 1995423252,
+      "gemma3_raw_moe": 741039781,
+      "gemma3_raw_share": 0.37137,
+      "gemma3_unwrapped_total": 1995406807,
+      "gemma3_unwrapped_moe": 741023336,
+      "gemma3_unwrapped_share": 0.371365,
+      "qwen38_raw_total": 1910801105,
+      "qwen38_raw_moe": 705480777,
+      "qwen38_raw_share": 0.369207,
+      "qwen38_unwrapped_total": 1910788779,
+      "qwen38_unwrapped_moe": 705468451,
+      "qwen38_unwrapped_share": 0.369203
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_only",
+      "dedup": "after_content_dedup",
+      "file_count_total": 25884,
+      "file_count_moe": 4289,
+      "cross_org_dup_groups_with_moe": 1,
+      "official_null_count": 1,
+      "char_total": 2591093685,
+      "char_moe": 970350987,
+      "char_share": 0.374495,
+      "char_unwrapped_total": 2586946474,
+      "char_unwrapped_moe": 970218295,
+      "char_unwrapped_share": 0.375044,
+      "official_total": 2697561095,
+      "official_moe": 1089090304,
+      "official_share": 0.403731,
+      "gemma3_raw_total": 1980218571,
+      "gemma3_raw_moe": 741039781,
+      "gemma3_raw_share": 0.374221,
+      "gemma3_unwrapped_total": 1980202126,
+      "gemma3_unwrapped_moe": 741023336,
+      "gemma3_unwrapped_share": 0.374216,
+      "qwen38_raw_total": 1896067426,
+      "qwen38_raw_moe": 705480777,
+      "qwen38_raw_share": 0.372076,
+      "qwen38_unwrapped_total": 1896055100,
+      "qwen38_unwrapped_moe": 705468451,
+      "qwen38_unwrapped_share": 0.372072
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "before_dedup",
+      "file_count_total": 26704,
+      "file_count_moe": 4289,
+      "cross_org_dup_groups_with_moe": 0,
+      "official_null_count": 1,
+      "char_total": 2610847571,
+      "char_moe": 970350987,
+      "char_share": 0.371661,
+      "char_unwrapped_total": 2606641459,
+      "char_unwrapped_moe": 970218295,
+      "char_unwrapped_share": 0.37221,
+      "official_total": 2719304449,
+      "official_moe": 1089090301,
+      "official_share": 0.400503,
+      "gemma3_raw_total": 1995423252,
+      "gemma3_raw_moe": 741039781,
+      "gemma3_raw_share": 0.37137,
+      "gemma3_unwrapped_total": 1995406807,
+      "gemma3_unwrapped_moe": 741023336,
+      "gemma3_unwrapped_share": 0.371365,
+      "qwen38_raw_total": 1910801105,
+      "qwen38_raw_moe": 705480777,
+      "qwen38_raw_share": 0.369207,
+      "qwen38_unwrapped_total": 1910788779,
+      "qwen38_unwrapped_moe": 705468451,
+      "qwen38_unwrapped_share": 0.369203
+    },
+    {
+      "denominator": "sovereign_only",
+      "moe_scope": "hq_plus_affiliates",
+      "dedup": "after_content_dedup",
+      "file_count_total": 25884,
+      "file_count_moe": 4289,
+      "cross_org_dup_groups_with_moe": 1,
+      "official_null_count": 1,
+      "char_total": 2591093685,
+      "char_moe": 970350987,
+      "char_share": 0.374495,
+      "char_unwrapped_total": 2586946474,
+      "char_unwrapped_moe": 970218295,
+      "char_unwrapped_share": 0.375044,
+      "official_total": 2697561095,
+      "official_moe": 1089090304,
+      "official_share": 0.403731,
+      "gemma3_raw_total": 1980218571,
+      "gemma3_raw_moe": 741039781,
+      "gemma3_raw_share": 0.374221,
+      "gemma3_unwrapped_total": 1980202126,
+      "gemma3_unwrapped_moe": 741023336,
+      "gemma3_unwrapped_share": 0.374216,
+      "qwen38_raw_total": 1896067426,
+      "qwen38_raw_moe": 705480777,
+      "qwen38_raw_share": 0.372076,
+      "qwen38_unwrapped_total": 1896055100,
+      "qwen38_unwrapped_moe": 705468451,
+      "qwen38_unwrapped_share": 0.372072
+    }
+  ],
+  "ocr_wrapper_summary": {
+    "ocr_wrapped_files_20261224": 13811,
+    "raw_chars": 3145763446,
+    "unwrapped_chars": 3145415380,
+    "stripped_wrapper_chars": 96717,
+    "gemma3_raw_tokens": 2367405149,
+    "gemma3_unwrapped_tokens": 2367350721,
+    "qwen38_raw_tokens": 2254389231,
+    "qwen38_unwrapped_tokens": 2254348464
+  },
+  "dedup_summary_20261224": {
+    "total_files": 57744,
+    "unique_file_sha256": 55033,
+    "unique_content_sha256": 53844,
+    "chunks_rows_all_snapshots": 6155358,
+    "unique_chunk_hash_all_snapshots": 5885912
+  },
+  "gap_bridge": {
+    "snap_1020_file_count": 41436,
+    "snap_1224_file_count": 57744,
+    "snap_1020_char_share": 0.25643,
+    "snap_1020_official_share": 0.302104,
+    "snap_1020_gemma3_raw_share": 0.264025,
+    "snap_1020_qwen38_raw_share": 0.261506,
+    "snap_1224_char_share": 0.513795,
+    "snap_1224_official_share": 0.546344,
+    "snap_1224_gemma3_raw_share": 0.515458,
+    "snap_1224_qwen38_raw_share": 0.512714,
+    "catalog_official_total": 6486939463,
+    "catalog_official_moe": 3523510888,
+    "catalog_official_share": 0.54317,
+    "snap_1224_official_total": 6415405272,
+    "snap_1224_official_moe": 3505021284,
+    "missing_from_1224_total": 71534191,
+    "missing_from_1224_moe": 18489604,
+    "catalog_reconciliation_diff_total": 0,
+    "catalog_reconciliation_diff_moe": 0,
+    "snapshot_growth_delta_pp": {
+      "char_share": 25.7365,
+      "official_share": 24.424,
+      "gemma3_raw_share": 25.1433,
+      "qwen38_raw_share": 25.1208
+    },
+    "unit_delta_1224_pp": {
+      "official_minus_char": 3.2549,
+      "gemma3_raw_minus_char": 0.1663,
+      "qwen38_raw_minus_char": -0.1081,
+      "official_minus_gemma3_raw": 3.0886,
+      "official_minus_qwen38_raw": 3.363
+    },
+    "catalog_lag_delta_pp": {
+      "catalog_minus_1224_official": -0.3174
+    },
+    "moda_press_release": {
+      "date": "2026-12-04",
+      "url": "https://moda.gov.tw/press/press-releases/21730",
+      "total_tokens_approx": 6500000000,
+      "moe_tokens_approx": 3500000000,
+      "derived_share_pct": 53.85,
+      "context": "原文揭露約 65 億 tokens、環境部約 35 億；約 54%（53.85%）為推算值，原文未寫百分比",
+      "official_tokenizer_status": "官方口徑未知"
+    }
+  },
+  "official_ratio_diagnostics": {
+    "min_chars": 1000,
+    "official_tokenizer_status": "官方口徑未知",
+    "by_format_route": {
+      "csv_table": {
+        "file_count": 999,
+        "official_over_char": {
+          "weighted_ratio": 0.854811,
+          "p10": 0.574866,
+          "p50": 1.294979,
+          "p90": 1.427904,
+          "pearson_r": 0.985069
+        },
+        "official_over_gemma3_raw": {
+          "weighted_ratio": 1.107682,
+          "p10": 0.946309,
+          "p50": 1.691139,
+          "p90": 1.952155,
+          "pearson_r": 0.965403
+        },
+        "official_over_gemma3_unwrapped": {
+          "weighted_ratio": 1.107682,
+          "p10": 0.946309,
+          "p50": 1.691139,
+          "p90": 1.952155,
+          "pearson_r": 0.965403
+        },
+        "official_over_qwen38_raw": {
+          "weighted_ratio": 1.143141,
+          "p10": 1.003948,
+          "p50": 1.834065,
+          "p90": 2.145503,
+          "pearson_r": 0.957349
+        },
+        "official_over_qwen38_unwrapped": {
+          "weighted_ratio": 1.143141,
+          "p10": 1.003948,
+          "p50": 1.834065,
+          "p90": 2.145503,
+          "pearson_r": 0.957349
+        }
+      },
+      "empty": {
+        "file_count": 11,
+        "official_over_char": {
+          "weighted_ratio": 1.429539,
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 4.0,
+          "pearson_r": 0.040861
+        },
+        "official_over_gemma3_raw": {
+          "weighted_ratio": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "pearson_r": null
+        },
+        "official_over_gemma3_unwrapped": {
+          "weighted_ratio": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "pearson_r": null
+        },
+        "official_over_qwen38_raw": {
+          "weighted_ratio": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "pearson_r": null
+        },
+        "official_over_qwen38_unwrapped": {
+          "weighted_ratio": null,
+          "p10": null,
+          "p50": null,
+          "p90": null,
+          "pearson_r": null
+        }
+      },
+      "ocr_wrapped": {
+        "file_count": 13698,
+        "official_over_char": {
+          "weighted_ratio": 1.111175,
+          "p10": 0.962388,
+          "p50": 1.173035,
+          "p90": 1.30261,
+          "pearson_r": 0.945687
+        },
+        "official_over_gemma3_raw": {
+          "weighted_ratio": 1.476507,
+          "p10": 1.333013,
+          "p50": 1.542058,
+          "p90": 1.723509,
+          "pearson_r": 0.947717
+        },
+        "official_over_gemma3_unwrapped": {
+          "weighted_ratio": 1.476541,
+          "p10": 1.333715,
+          "p50": 1.542092,
+          "p90": 1.72393,
+          "pearson_r": 0.947717
+        },
+        "official_over_qwen38_raw": {
+          "weighted_ratio": 1.550523,
+          "p10": 1.37697,
+          "p50": 1.628878,
+          "p90": 1.874305,
+          "pearson_r": 0.943095
+        },
+        "official_over_qwen38_unwrapped": {
+          "weighted_ratio": 1.550551,
+          "p10": 1.377205,
+          "p50": 1.628946,
+          "p90": 1.874563,
+          "pearson_r": 0.943095
+        }
+      },
+      "plain_text": {
+        "file_count": 36811,
+        "official_over_char": {
+          "weighted_ratio": 1.060091,
+          "p10": 0.734756,
+          "p50": 1.207144,
+          "p90": 1.403442,
+          "pearson_r": 0.922109
+        },
+        "official_over_gemma3_raw": {
+          "weighted_ratio": 1.367362,
+          "p10": 1.146773,
+          "p50": 1.551113,
+          "p90": 1.776303,
+          "pearson_r": 0.915257
+        },
+        "official_over_gemma3_unwrapped": {
+          "weighted_ratio": 1.367362,
+          "p10": 1.146773,
+          "p50": 1.551113,
+          "p90": 1.776303,
+          "pearson_r": 0.915257
+        },
+        "official_over_qwen38_raw": {
+          "weighted_ratio": 1.41943,
+          "p10": 1.120867,
+          "p50": 1.65207,
+          "p90": 1.930933,
+          "pearson_r": 0.908188
+        },
+        "official_over_qwen38_unwrapped": {
+          "weighted_ratio": 1.41943,
+          "p10": 1.120867,
+          "p50": 1.65207,
+          "p90": 1.930933,
+          "pearson_r": 0.908188
+        }
+      },
+      "pseudo_json": {
+        "file_count": 1245,
+        "official_over_char": {
+          "weighted_ratio": 0.737025,
+          "p10": 0.507065,
+          "p50": 0.632039,
+          "p90": 1.098179,
+          "pearson_r": 0.979602
+        },
+        "official_over_gemma3_raw": {
+          "weighted_ratio": 1.169936,
+          "p10": 0.73254,
+          "p50": 1.05678,
+          "p90": 1.598697,
+          "pearson_r": 0.983143
+        },
+        "official_over_gemma3_unwrapped": {
+          "weighted_ratio": 1.169936,
+          "p10": 0.73254,
+          "p50": 1.05678,
+          "p90": 1.598697,
+          "pearson_r": 0.983143
+        },
+        "official_over_qwen38_raw": {
+          "weighted_ratio": 1.223121,
+          "p10": 0.785616,
+          "p50": 1.070653,
+          "p90": 1.705321,
+          "pearson_r": 0.981031
+        },
+        "official_over_qwen38_unwrapped": {
+          "weighted_ratio": 1.223121,
+          "p10": 0.785616,
+          "p50": 1.070653,
+          "p90": 1.705321,
+          "pearson_r": 0.981031
+        }
+      }
+    }
+  },
+  "rerun_command": "uv run --extra analysis python -m analysis.moe_share_reconciliation"
+}

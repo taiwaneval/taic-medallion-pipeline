@@ -27,9 +27,11 @@ Issues = "https://github.com/taiwaneval/taic-medallion-pipeline/issues"
 taic-pipe = "taic_pipe.cli:main"
 
 [project.optional-dependencies]
-# Reserved for TAI-703 through TAI-707 local analysis scripts so research-only
-# dependencies stay isolated from the core catalog pipeline.
-analysis = []
+# Research-only dependencies for TAI-703 through TAI-707 local analysis scripts,
+# kept isolated from the core catalog pipeline.
+analysis = [
+    "tokenizers>=0.20",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -60,4 +62,5 @@ plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
