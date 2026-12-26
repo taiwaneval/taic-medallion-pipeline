@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -857,3 +858,43 @@ def test_cli_sync_catalog_circuit_breaker_returns_nonzero(
     )
     assert cb_res.exit_code == 2
     assert (state_dir / "state.json").read_bytes() == before
+
+
+def test_load_local_manifest_supports_gzip_and_matches_plain_sha(tmp_path: Path) -> None:
+    payload = {
+        "schema_version": 1,
+        "hash_algorithm": "sha256",
+        "files": [
+            {
+                "resource_key": RID_A1[6:],
+                "file_sha256": "a" * 64,
+                "content_sha256": "b" * 64,
+                "file_size_bytes": 123,
+                "parse_status": "ok",
+            }
+        ],
+    }
+    raw_bytes = json.dumps(payload).encode("utf-8")
+    plain_path = tmp_path / "manifest.json"
+    gz_path = tmp_path / "manifest.json.gz"
+    plain_path.write_bytes(raw_bytes)
+    gz_path.write_bytes(gzip.compress(raw_bytes))
+
+    plain_sha, plain_entries = catalog._load_local_manifest(plain_path)
+    gz_sha, gz_entries = catalog._load_local_manifest(gz_path)
+    assert gz_sha == plain_sha
+    assert gz_entries == plain_entries
+    # Honest boundary: SHA-256 manifest entries are NOT coerced into SHA-1 catalog hash slot.
+    assert gz_entries[RID_A1[6:]] is None
+
+    # Magic-byte detection even without .gz suffix
+    no_suffix = tmp_path / "manifest.bin"
+    no_suffix.write_bytes(gzip.compress(raw_bytes))
+    bin_sha, bin_entries = catalog._load_local_manifest(no_suffix)
+    assert bin_sha == plain_sha
+    assert bin_entries == plain_entries
+
+    bad_gz = tmp_path / "corrupt.json.gz"
+    bad_gz.write_bytes(b"\x1f\x8bnot-valid-gzip")
+    with pytest.raises(catalog.CatalogParseError, match="gzip"):
+        catalog._load_local_manifest(bad_gz)
