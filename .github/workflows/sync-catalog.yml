@@ -25,10 +25,8 @@ on:
   # after 60 days without repository activity. Daily commits pushed to the
   # `telemetry` branch provide repo activity; operators should still verify
   # schedules remain enabled if GitHub tracks default-branch (`main`) commits.
-  #
-  # Cron stays disabled until workflow_dispatch verification and final approval:
-  # schedule:
-  #   - cron: "0 19 * * *"  # 03:00 UTC+8 (Asia/Taipei) daily
+  schedule:
+    - cron: "0 19 * * *"  # 03:00 UTC+8 (Asia/Taipei) daily
 
 permissions:
   contents: write
