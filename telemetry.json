@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-27",
-  "last_sync_at": "2026-12-26T22:31:26Z",
+  "as_of": "2026-12-28",
+  "last_sync_at": "2026-12-27T22:42:02Z",
   "provenance": {
-    "export_sha256": "8f383c6de946cc58ceaa734e035e7a3c5d6bc9c44c3918c0dbbefc2deb6a3007",
+    "export_sha256": "b896ed19e3de708965eb79cbd48f614e11c252f6466c77d82410332b0ba1b322",
     "sources": [
       {
         "snapshot_date": "2026-07-26",
@@ -27,11 +27,11 @@
         "record_count": 7134
       },
       {
-        "snapshot_date": "2026-12-27",
+        "snapshot_date": "2026-12-28",
         "source_name": "bronze/catalog",
         "completeness": "full_catalog_with_resources",
-        "sha256": "3d080fdab2a7425342f92cc23cc7afd65ff0b19647b6f0874cdaf750429a6e1c",
-        "export_sha256": "8f383c6de946cc58ceaa734e035e7a3c5d6bc9c44c3918c0dbbefc2deb6a3007",
+        "sha256": "bf71e673046f35d24a5236d7e4c29eb96832359bdf50f2fe5b13b8eabe236a39",
+        "export_sha256": "b896ed19e3de708965eb79cbd48f614e11c252f6466c77d82410332b0ba1b322",
         "record_count": 8232,
         "resource_count": 58566
       }
@@ -54,13 +54,13 @@
   "artifacts": {
     "datasets.parquet": {
       "row_count": 8232,
-      "size_bytes": 3647506,
-      "sha256": "7b4dc5f5be3cf537817aab72a310274eb4e85380c224695a978955802e482573"
+      "size_bytes": 3647511,
+      "sha256": "6513ddc939a16ed5776f052204ad6f457282ad3b571a9dfe49eeb0fdab90e9e7"
     },
     "resources.parquet": {
       "row_count": 58566,
       "size_bytes": 8260181,
-      "sha256": "3fee8d2f9e38fe7b043a9cd2e887b939aa0eab4f37665b75e54cf7c3030c2907"
+      "sha256": "8dd3c0935bd77de3c2243f2595db1165ad42bb5c3f211cbc285bb4a47261996a"
     },
     "changes.parquet": {
       "row_count": 2446,
@@ -1300,8 +1300,8 @@
   },
   "time_series": [
     {
-      "snapshot_date": "2026-12-27",
-      "snapshot_at": "2026-12-26T22:31:26Z",
+      "snapshot_date": "2026-12-28",
+      "snapshot_at": "2026-12-27T22:42:02Z",
       "completeness": "full_catalog_with_resources",
       "datasets_total": 8232,
       "datasets_candidate_subset": null,
