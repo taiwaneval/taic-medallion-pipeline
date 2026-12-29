@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-28",
-  "last_sync_at": "2026-12-27T22:42:02Z",
+  "as_of": "2026-12-29",
+  "last_sync_at": "2026-12-29T02:07:27Z",
   "sources": {
     "changes.parquet": {
-      "row_count": 2446,
-      "sha256": "6a6308d23e436e757d5a7290526c46d03175419b290c3296cb6c5fdd022fb5b2"
+      "row_count": 2499,
+      "sha256": "c7cedad5e4b35654c611680b1e38cea3b0065662e05eeaa8d001d4552f619cf3"
     },
     "datasets.parquet": {
-      "row_count": 8232,
-      "sha256": "6513ddc939a16ed5776f052204ad6f457282ad3b571a9dfe49eeb0fdab90e9e7",
+      "row_count": 8234,
+      "sha256": "fcf5f4efabc76e8cc8e798c5dc23bee36fa93b761bbe6238136d9da65eb6ca94",
       "usage": "token_denominator_and_detail_fetch_errors_only"
     }
   },
-  "catalog_official_tokens_denominator": 6486939463,
+  "catalog_official_tokens_denominator": 6499864480,
   "anomaly_thresholds": {
     "dataset_removed_count": 10,
     "removed_token_ratio": 0.01
   },
   "summary": {
-    "intervals_count": 2,
+    "intervals_count": 3,
     "counts": {
       "dataset_removed": 253,
       "resource_removed": 0,
@@ -28,21 +28,21 @@
       "license_tightening": 0
     },
     "latest_interval": {
-      "snapshot_from": "2026-10-11",
-      "snapshot_to": "2026-12-25",
-      "comparability": "full_dataset_catalog",
+      "snapshot_from": "2026-12-28",
+      "snapshot_to": "2026-12-29",
+      "comparability": "full_dataset_and_resource_catalog",
       "counts": {
-        "dataset_removed": 251,
+        "dataset_removed": 0,
         "resource_removed": 0,
         "resource_superseded": 0,
-        "dataset_license_changed": 1,
+        "dataset_license_changed": 0,
         "license_tightening": 0
       },
       "anomaly_flags": {
-        "dataset_removed_ge_threshold": true,
+        "dataset_removed_ge_threshold": false,
         "removed_token_share_gt_threshold": false,
         "license_tightening_detected": false,
-        "any_triggered": true,
+        "any_triggered": false,
         "thresholds": {
           "dataset_removed_count": 10,
           "removed_token_ratio": 0.01
@@ -69,7 +69,7 @@
         "license_tightening": 0
       },
       "removed_token_summary": {
-        "catalog_official_tokens_denominator": 6486939463,
+        "catalog_official_tokens_denominator": 6499864480,
         "dataset_removed_official_token_count": 161730,
         "dataset_removed_records_with_tokens": 2,
         "dataset_removed_records_missing_tokens": 0,
@@ -175,7 +175,7 @@
         "license_tightening": 0
       },
       "removed_token_summary": {
-        "catalog_official_tokens_denominator": 6486939463,
+        "catalog_official_tokens_denominator": 6499864480,
         "dataset_removed_official_token_count": null,
         "dataset_removed_records_with_tokens": 0,
         "dataset_removed_records_missing_tokens": 251,
@@ -5818,6 +5818,56 @@
           }
         ]
       }
+    },
+    {
+      "snapshot_from": "2026-12-28",
+      "snapshot_to": "2026-12-29",
+      "snapshot_from_completeness": "full_catalog_with_resources",
+      "snapshot_to_completeness": "full_catalog_with_resources",
+      "comparability": "full_dataset_and_resource_catalog",
+      "counts": {
+        "dataset_removed": 0,
+        "resource_removed": 0,
+        "resource_superseded": 0,
+        "dataset_license_changed": 0,
+        "license_tightening": 0
+      },
+      "removed_token_summary": {
+        "catalog_official_tokens_denominator": 6499864480,
+        "dataset_removed_official_token_count": null,
+        "dataset_removed_records_with_tokens": 0,
+        "dataset_removed_records_missing_tokens": 0,
+        "dataset_removed_official_token_share": null,
+        "dataset_removed_all_size_bytes_sum": null,
+        "resource_removed_official_token_count": null,
+        "resource_removed_records_with_tokens": 0,
+        "resource_removed_records_missing_tokens": 0,
+        "resource_removed_official_token_share": null,
+        "resource_superseded_official_token_count": null,
+        "resource_superseded_records_with_tokens": 0,
+        "resource_superseded_records_missing_tokens": 0,
+        "resource_superseded_official_token_share": null
+      },
+      "dataset_removed_by_org": [],
+      "dataset_removed_by_license": [],
+      "resource_removed_by_org": [],
+      "resource_removed_by_license": [],
+      "anomaly_flags": {
+        "dataset_removed_ge_threshold": false,
+        "removed_token_share_gt_threshold": false,
+        "license_tightening_detected": false,
+        "any_triggered": false,
+        "thresholds": {
+          "dataset_removed_count": 10,
+          "removed_token_ratio": 0.01
+        }
+      },
+      "events": {
+        "dataset_removed": [],
+        "resource_removed": [],
+        "resource_superseded": [],
+        "dataset_license_changed": []
+      }
     }
   ],
   "detail_fetch_errors": [
@@ -5828,7 +5878,7 @@
       "license_category": "taic-sovereign-only",
       "allow_public": false,
       "detail_fetch_error": "http_404",
-      "detail_fetched_at": "2026-12-27T22:42:01Z"
+      "detail_fetched_at": "2026-12-29T02:07:26Z"
     },
     {
       "observation_type": "dataset_info_fetch_error",
@@ -5837,7 +5887,7 @@
       "license_category": "taic-sovereign-only",
       "allow_public": false,
       "detail_fetch_error": "http_404",
-      "detail_fetched_at": "2026-12-27T22:42:02Z"
+      "detail_fetched_at": "2026-12-29T02:07:27Z"
     }
   ],
   "limitations": [
