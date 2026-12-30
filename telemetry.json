@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-29",
-  "last_sync_at": "2026-12-29T02:07:27Z",
+  "as_of": "2026-12-30",
+  "last_sync_at": "2026-12-29T23:59:03Z",
   "provenance": {
-    "export_sha256": "73742749560337e40f0548e9bd5237c88b820c8420dcf7831a6f9962b2c295e5",
+    "export_sha256": "6e9d40386700fb57dcb0ce61d1926f413a42db24d2a20c31f4abc4b60698cc02",
     "sources": [
       {
         "snapshot_date": "2026-07-26",
@@ -27,13 +27,13 @@
         "record_count": 7134
       },
       {
-        "snapshot_date": "2026-12-29",
+        "snapshot_date": "2026-12-30",
         "source_name": "bronze/catalog",
         "completeness": "full_catalog_with_resources",
-        "sha256": "4cf32a05152fd816d8b492ce879518ce23ef523e8a2c9ab8dd76844cfbf54303",
-        "export_sha256": "73742749560337e40f0548e9bd5237c88b820c8420dcf7831a6f9962b2c295e5",
-        "record_count": 8234,
-        "resource_count": 58616
+        "sha256": "5ed972631063ee5f69aa79d30a93de86765078b7bd4eb8854bc8ebfa0f9846d0",
+        "export_sha256": "6e9d40386700fb57dcb0ce61d1926f413a42db24d2a20c31f4abc4b60698cc02",
+        "record_count": 8239,
+        "resource_count": 58660
       }
     ]
   },
@@ -53,98 +53,98 @@
   },
   "artifacts": {
     "datasets.parquet": {
-      "row_count": 8234,
-      "size_bytes": 3648594,
-      "sha256": "fcf5f4efabc76e8cc8e798c5dc23bee36fa93b761bbe6238136d9da65eb6ca94"
+      "row_count": 8239,
+      "size_bytes": 3650600,
+      "sha256": "7bc01808a8b0308c77e46d152a8c717ff4843d35ebe62cf2bef089fb5b20c970"
     },
     "resources.parquet": {
-      "row_count": 58616,
-      "size_bytes": 8268833,
-      "sha256": "65b45d629e41f3b3938e476167338c8a7c9a64c80491e2ee724f652213b5efdb"
+      "row_count": 58680,
+      "size_bytes": 8262866,
+      "sha256": "2e7fc45a391918c67762ecb6e7fb745b90a124121167ca1edcbd2840b4ddb3b8"
     },
     "changes.parquet": {
-      "row_count": 2499,
-      "size_bytes": 225019,
-      "sha256": "c7cedad5e4b35654c611680b1e38cea3b0065662e05eeaa8d001d4552f619cf3"
+      "row_count": 2600,
+      "size_bytes": 237763,
+      "sha256": "1eae78dbd1a4da022fbb3fcaa829169622866345e9c5e7b53a8253e7a8fa86d8"
     }
   },
   "denominators": {
-    "datasets_total": 8234,
-    "datasets_detail_ok": 8232,
+    "datasets_total": 8239,
+    "datasets_detail_ok": 8237,
     "datasets_detail_error": 2,
     "datasets_detail_pending": 0,
-    "datasets_with_official_tokens": 8232,
-    "resources_total": 58616,
-    "resources_active": 58616,
-    "resources_superseded": 0,
-    "resources_removed": 0,
-    "resources_with_official_tokens": 58610,
+    "datasets_with_official_tokens": 8237,
+    "resources_total": 58680,
+    "resources_active": 58660,
+    "resources_superseded": 8,
+    "resources_removed": 12,
+    "resources_with_official_tokens": 58654,
     "resources_missing_official_tokens": 6,
     "resources_missing_json_path": 6,
-    "organizations_distinct": 422,
-    "official_all_token_count_sum": 6499864480,
-    "official_resource_token_count_sum": 6499864480,
+    "organizations_distinct": 423,
+    "official_all_token_count_sum": 6501802454,
+    "official_resource_token_count_sum": 6501802454,
     "token_sum_reconciled": true,
-    "all_size_bytes_sum": 346653271503,
-    "export_size_bytes_sum": 346655949314,
-    "resource_size_bytes_sum": 346653271503,
-    "resource_json_size_bytes_sum": 9704245986
+    "all_size_bytes_sum": 346702341384,
+    "export_size_bytes_sum": 346705019199,
+    "resource_size_bytes_sum": 346702341384,
+    "resource_json_size_bytes_sum": 9710065217
   },
   "rights_distribution": {
     "by_category": [
       {
         "license_category": "taic-sovereign-only",
         "allow_public": false,
-        "datasets": 6162,
-        "dataset_share": 0.74836,
-        "resources": 43274,
-        "resource_share": 0.738263,
-        "official_token_count": 5542723265,
-        "official_token_share": 0.852744,
-        "all_size_bytes": 269494081186
+        "datasets": 6167,
+        "dataset_share": 0.748513,
+        "resources": 43317,
+        "resource_share": 0.738442,
+        "official_token_count": 5544521028,
+        "official_token_share": 0.852767,
+        "all_size_bytes": 269542201738
       },
       {
         "license_category": "ogdl-1.0",
         "allow_public": true,
         "datasets": 1925,
-        "dataset_share": 0.233787,
-        "resources": 14976,
-        "resource_share": 0.255493,
-        "official_token_count": 888401224,
-        "official_token_share": 0.13668,
-        "all_size_bytes": 70013166643
+        "dataset_share": 0.233645,
+        "resources": 14977,
+        "resource_share": 0.255319,
+        "official_token_count": 888541435,
+        "official_token_share": 0.136661,
+        "all_size_bytes": 70014115972
       },
       {
         "license_category": "cc-nd",
         "allow_public": false,
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "resources": 54,
         "resource_share": 0.000921,
         "official_token_count": 41858367,
-        "official_token_share": 0.00644,
+        "official_token_share": 0.006438,
         "all_size_bytes": 681851854
       },
       {
         "license_category": "odc-odbl",
         "allow_public": false,
         "datasets": 78,
-        "dataset_share": 0.009473,
+        "dataset_share": 0.009467,
         "resources": 126,
-        "resource_share": 0.00215,
+        "resource_share": 0.002148,
         "official_token_count": 18133012,
-        "official_token_share": 0.00279,
+        "official_token_share": 0.002789,
         "all_size_bytes": 3996372709
       },
       {
         "license_category": "cc-other",
         "allow_public": false,
         "datasets": 53,
-        "dataset_share": 0.006437,
+        "dataset_share": 0.006433,
         "resources": 185,
-        "resource_share": 0.003156,
+        "resource_share": 0.003154,
         "official_token_count": 8747228,
-        "official_token_share": 0.001346,
+        "official_token_share": 0.001345,
         "all_size_bytes": 2467795795
       },
       {
@@ -162,19 +162,19 @@
     "by_allow_public": {
       "true": {
         "datasets": 1925,
-        "dataset_share": 0.233787,
-        "resources": 14976,
-        "resource_share": 0.255493,
-        "official_token_count": 888401224,
-        "official_token_share": 0.13668
+        "dataset_share": 0.233645,
+        "resources": 14977,
+        "resource_share": 0.255319,
+        "official_token_count": 888541435,
+        "official_token_share": 0.136661
       },
       "false": {
-        "datasets": 6309,
-        "dataset_share": 0.766213,
-        "resources": 43640,
-        "resource_share": 0.744507,
-        "official_token_count": 5611463256,
-        "official_token_share": 0.86332
+        "datasets": 6314,
+        "dataset_share": 0.766355,
+        "resources": 43683,
+        "resource_share": 0.744681,
+        "official_token_count": 5613261019,
+        "official_token_share": 0.863339
       }
     },
     "unknown_datasets": 0
@@ -182,24 +182,24 @@
   "gov_type_distribution": [
     {
       "gov_type": "CENTRAL",
-      "datasets": 6781,
-      "dataset_share": 0.823537,
-      "official_token_count": 5520778557,
-      "official_token_share": 0.849368
+      "datasets": 6785,
+      "dataset_share": 0.823522,
+      "official_token_count": 5522703818,
+      "official_token_share": 0.849411
     },
     {
       "gov_type": "LOCAL",
-      "datasets": 1186,
-      "dataset_share": 0.144037,
-      "official_token_count": 889308345,
-      "official_token_share": 0.13682
+      "datasets": 1187,
+      "dataset_share": 0.144071,
+      "official_token_count": 889321058,
+      "official_token_share": 0.136781
     },
     {
       "gov_type": "NGO",
       "datasets": 265,
-      "dataset_share": 0.032184,
+      "dataset_share": 0.032164,
       "official_token_count": 89777578,
-      "official_token_share": 0.013812
+      "official_token_share": 0.013808
     },
     {
       "gov_type": null,
@@ -212,40 +212,40 @@
   "file_format_distribution": [
     {
       "file_format": "JSON",
-      "resources": 15244,
-      "resource_share": 0.260066,
-      "official_token_count": 3934660993,
-      "official_token_share": 0.605345,
-      "size_bytes": 8100819987
+      "resources": 15245,
+      "resource_share": 0.259887,
+      "official_token_count": 3934794972,
+      "official_token_share": 0.605185,
+      "size_bytes": 8101769316
     },
     {
       "file_format": "PDF",
-      "resources": 41023,
-      "resource_share": 0.69986,
-      "official_token_count": 2192267249,
-      "official_token_share": 0.337279,
-      "size_bytes": 337138578991
+      "resources": 41066,
+      "resource_share": 0.700068,
+      "official_token_count": 2194071242,
+      "official_token_share": 0.337456,
+      "size_bytes": 337186699543
     },
     {
       "file_format": "CSV",
       "resources": 1171,
-      "resource_share": 0.019977,
+      "resource_share": 0.019962,
       "official_token_count": 320850445,
-      "official_token_share": 0.049363,
+      "official_token_share": 0.049348,
       "size_bytes": 695063015
     },
     {
       "file_format": "TXT",
       "resources": 84,
-      "resource_share": 0.001433,
-      "official_token_count": 33646956,
-      "official_token_share": 0.005177,
+      "resource_share": 0.001432,
+      "official_token_count": 33646958,
+      "official_token_share": 0.005175,
       "size_bytes": 66691363
     },
     {
       "file_format": "ODT",
       "resources": 1028,
-      "resource_share": 0.017538,
+      "resource_share": 0.017525,
       "official_token_count": 9291291,
       "official_token_share": 0.001429,
       "size_bytes": 617074120
@@ -253,7 +253,7 @@
     {
       "file_format": "XML",
       "resources": 66,
-      "resource_share": 0.001126,
+      "resource_share": 0.001125,
       "official_token_count": 9147546,
       "official_token_share": 0.001407,
       "size_bytes": 35044027
@@ -262,8 +262,8 @@
   "queue_status_distribution": [
     {
       "queue_status": "completed",
-      "resources": 29086,
-      "resource_share": 0.496213
+      "resources": 29150,
+      "resource_share": 0.496931
     },
     {
       "queue_status": "failed",
@@ -272,26 +272,26 @@
     },
     {
       "queue_status": null,
-      "resources": 29529,
-      "resource_share": 0.50377
+      "resources": 29509,
+      "resource_share": 0.503051
     }
   ],
   "organizations": {
-    "total_organizations": 422,
+    "total_organizations": 423,
     "concentration": {
-      "top_1_token_share": 0.54209,
-      "top_5_token_share": 0.619026,
-      "top_10_token_share": 0.685099,
-      "top_20_token_share": 0.77708,
-      "hhi_official_tokens": 0.297801
+      "top_1_token_share": 0.541928,
+      "top_5_token_share": 0.618841,
+      "top_10_token_share": 0.684915,
+      "top_20_token_share": 0.776869,
+      "hhi_official_tokens": 0.297624
     },
     "top_organizations": [
       {
         "org_name": "環境部",
         "datasets": 513,
-        "dataset_share": 0.062303,
+        "dataset_share": 0.062265,
         "official_token_count": 3523510888,
-        "official_token_share": 0.54209,
+        "official_token_share": 0.541928,
         "ogdl_public_datasets": 15,
         "ogdl_public_tokens": 51971,
         "all_size_bytes": 8213265583
@@ -299,9 +299,9 @@
       {
         "org_name": "文化部",
         "datasets": 361,
-        "dataset_share": 0.043843,
+        "dataset_share": 0.043816,
         "official_token_count": 164359496,
-        "official_token_share": 0.025287,
+        "official_token_share": 0.025279,
         "ogdl_public_datasets": 74,
         "ogdl_public_tokens": 106374459,
         "all_size_bytes": 7816701944
@@ -309,9 +309,9 @@
       {
         "org_name": "國家發展委員會",
         "datasets": 205,
-        "dataset_share": 0.024897,
+        "dataset_share": 0.024882,
         "official_token_count": 118193626,
-        "official_token_share": 0.018184,
+        "official_token_share": 0.018179,
         "ogdl_public_datasets": 32,
         "ogdl_public_tokens": 11204751,
         "all_size_bytes": 8935891616
@@ -319,9 +319,9 @@
       {
         "org_name": "國立故宮博物院",
         "datasets": 29,
-        "dataset_share": 0.003522,
+        "dataset_share": 0.00352,
         "official_token_count": 110691354,
-        "official_token_share": 0.01703,
+        "official_token_share": 0.017025,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 687437066
@@ -329,9 +329,9 @@
       {
         "org_name": "國家教育研究院",
         "datasets": 213,
-        "dataset_share": 0.025868,
+        "dataset_share": 0.025853,
         "official_token_count": 106827149,
-        "official_token_share": 0.016435,
+        "official_token_share": 0.01643,
         "ogdl_public_datasets": 138,
         "ogdl_public_tokens": 33293706,
         "all_size_bytes": 4471572044
@@ -339,19 +339,19 @@
       {
         "org_name": "交通部",
         "datasets": 277,
-        "dataset_share": 0.033641,
-        "official_token_count": 100360855,
-        "official_token_share": 0.01544,
+        "dataset_share": 0.033621,
+        "official_token_count": 100494834,
+        "official_token_share": 0.015456,
         "ogdl_public_datasets": 2,
-        "ogdl_public_tokens": 536606,
-        "all_size_bytes": 8012036832
+        "ogdl_public_tokens": 670585,
+        "all_size_bytes": 8012986161
       },
       {
         "org_name": "考試院",
         "datasets": 31,
-        "dataset_share": 0.003765,
+        "dataset_share": 0.003763,
         "official_token_count": 85198823,
-        "official_token_share": 0.013108,
+        "official_token_share": 0.013104,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1993538839
@@ -359,9 +359,9 @@
       {
         "org_name": "監察院",
         "datasets": 74,
-        "dataset_share": 0.008987,
+        "dataset_share": 0.008982,
         "official_token_count": 84964357,
-        "official_token_share": 0.013072,
+        "official_token_share": 0.013068,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 33786,
         "all_size_bytes": 2589033540
@@ -371,7 +371,7 @@
         "datasets": 3,
         "dataset_share": 0.000364,
         "official_token_count": 79651427,
-        "official_token_share": 0.012254,
+        "official_token_share": 0.012251,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 180521752
@@ -379,9 +379,9 @@
       {
         "org_name": "交通部運輸研究所",
         "datasets": 310,
-        "dataset_share": 0.037649,
+        "dataset_share": 0.037626,
         "official_token_count": 79290319,
-        "official_token_share": 0.012199,
+        "official_token_share": 0.012195,
         "ogdl_public_datasets": 310,
         "ogdl_public_tokens": 79290319,
         "all_size_bytes": 7558678232
@@ -391,7 +391,7 @@
         "datasets": 10,
         "dataset_share": 0.001214,
         "official_token_count": 78722537,
-        "official_token_share": 0.012111,
+        "official_token_share": 0.012108,
         "ogdl_public_datasets": 10,
         "ogdl_public_tokens": 78722537,
         "all_size_bytes": 7337795568
@@ -399,9 +399,9 @@
       {
         "org_name": "臺中市政府數位發展局",
         "datasets": 9,
-        "dataset_share": 0.001093,
+        "dataset_share": 0.001092,
         "official_token_count": 69388230,
-        "official_token_share": 0.010675,
+        "official_token_share": 0.010672,
         "ogdl_public_datasets": 4,
         "ogdl_public_tokens": 70543,
         "all_size_bytes": 1761769279
@@ -409,9 +409,9 @@
       {
         "org_name": "農業部",
         "datasets": 32,
-        "dataset_share": 0.003886,
+        "dataset_share": 0.003884,
         "official_token_count": 66462185,
-        "official_token_share": 0.010225,
+        "official_token_share": 0.010222,
         "ogdl_public_datasets": 18,
         "ogdl_public_tokens": 64268685,
         "all_size_bytes": 3676761997
@@ -419,9 +419,9 @@
       {
         "org_name": "臺中市政府研究發展考核委員會",
         "datasets": 9,
-        "dataset_share": 0.001093,
+        "dataset_share": 0.001092,
         "official_token_count": 64897721,
-        "official_token_share": 0.009984,
+        "official_token_share": 0.009981,
         "ogdl_public_datasets": 7,
         "ogdl_public_tokens": 64664827,
         "all_size_bytes": 3822401148
@@ -429,9 +429,9 @@
       {
         "org_name": "臺北市建築管理工程處",
         "datasets": 4,
-        "dataset_share": 0.000486,
+        "dataset_share": 0.000485,
         "official_token_count": 59591389,
-        "official_token_share": 0.009168,
+        "official_token_share": 0.009165,
         "ogdl_public_datasets": 4,
         "ogdl_public_tokens": 59591389,
         "all_size_bytes": 170635758
@@ -439,9 +439,9 @@
       {
         "org_name": "屏東縣",
         "datasets": 47,
-        "dataset_share": 0.005708,
+        "dataset_share": 0.005705,
         "official_token_count": 55202952,
-        "official_token_share": 0.008493,
+        "official_token_share": 0.00849,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 4806952287
@@ -449,9 +449,9 @@
       {
         "org_name": "數位發展處",
         "datasets": 234,
-        "dataset_share": 0.028419,
+        "dataset_share": 0.028402,
         "official_token_count": 54513534,
-        "official_token_share": 0.008387,
+        "official_token_share": 0.008384,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 15687976497
@@ -461,7 +461,7 @@
         "datasets": 1,
         "dataset_share": 0.000121,
         "official_token_count": 52573800,
-        "official_token_share": 0.008088,
+        "official_token_share": 0.008086,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1708233875
@@ -469,9 +469,9 @@
       {
         "org_name": "原住民族委員會",
         "datasets": 100,
-        "dataset_share": 0.012145,
+        "dataset_share": 0.012137,
         "official_token_count": 49959219,
-        "official_token_share": 0.007686,
+        "official_token_share": 0.007684,
         "ogdl_public_datasets": 37,
         "ogdl_public_tokens": 25688155,
         "all_size_bytes": 17996545433
@@ -479,9 +479,9 @@
       {
         "org_name": "勞動部",
         "datasets": 349,
-        "dataset_share": 0.042385,
+        "dataset_share": 0.04236,
         "official_token_count": 46557775,
-        "official_token_share": 0.007163,
+        "official_token_share": 0.007161,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1762152902
@@ -489,9 +489,9 @@
       {
         "org_name": "宜蘭縣政府",
         "datasets": 13,
-        "dataset_share": 0.001579,
+        "dataset_share": 0.001578,
         "official_token_count": 45622355,
-        "official_token_share": 0.007019,
+        "official_token_share": 0.007017,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 4298168960
@@ -499,9 +499,9 @@
       {
         "org_name": "高雄市政府都市發展局",
         "datasets": 22,
-        "dataset_share": 0.002672,
+        "dataset_share": 0.00267,
         "official_token_count": 43058015,
-        "official_token_share": 0.006624,
+        "official_token_share": 0.006622,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 13326873388
@@ -511,7 +511,7 @@
         "datasets": 7,
         "dataset_share": 0.00085,
         "official_token_count": 42832762,
-        "official_token_share": 0.00659,
+        "official_token_share": 0.006588,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 112797512
@@ -519,9 +519,9 @@
       {
         "org_name": "財團法人公共電視文化事業基金會",
         "datasets": 13,
-        "dataset_share": 0.001579,
+        "dataset_share": 0.001578,
         "official_token_count": 41993095,
-        "official_token_share": 0.006461,
+        "official_token_share": 0.006459,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 139564764
@@ -529,9 +529,9 @@
       {
         "org_name": "高雄市政府研究發展考核委員會",
         "datasets": 4,
-        "dataset_share": 0.000486,
+        "dataset_share": 0.000485,
         "official_token_count": 34746952,
-        "official_token_share": 0.005346,
+        "official_token_share": 0.005344,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 607933871
@@ -539,9 +539,9 @@
       {
         "org_name": "中央銀行",
         "datasets": 119,
-        "dataset_share": 0.014452,
+        "dataset_share": 0.014444,
         "official_token_count": 34543066,
-        "official_token_share": 0.005314,
+        "official_token_share": 0.005313,
         "ogdl_public_datasets": 5,
         "ogdl_public_tokens": 9059755,
         "all_size_bytes": 2197499137
@@ -549,9 +549,9 @@
       {
         "org_name": "財政部",
         "datasets": 21,
-        "dataset_share": 0.00255,
+        "dataset_share": 0.002549,
         "official_token_count": 34510224,
-        "official_token_share": 0.005309,
+        "official_token_share": 0.005308,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1787090371
@@ -559,9 +559,9 @@
       {
         "org_name": "凌網知識股份有限公司",
         "datasets": 67,
-        "dataset_share": 0.008137,
+        "dataset_share": 0.008132,
         "official_token_count": 31681815,
-        "official_token_share": 0.004874,
+        "official_token_share": 0.004873,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 62874829
@@ -569,9 +569,9 @@
       {
         "org_name": "內政部國家公園署",
         "datasets": 205,
-        "dataset_share": 0.024897,
+        "dataset_share": 0.024882,
         "official_token_count": 31584423,
-        "official_token_share": 0.004859,
+        "official_token_share": 0.004858,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 2205,
         "all_size_bytes": 4821168520
@@ -581,7 +581,7 @@
         "datasets": 10,
         "dataset_share": 0.001214,
         "official_token_count": 28817189,
-        "official_token_share": 0.004434,
+        "official_token_share": 0.004432,
         "ogdl_public_datasets": 10,
         "ogdl_public_tokens": 28817189,
         "all_size_bytes": 2234707446
@@ -589,9 +589,9 @@
       {
         "org_name": "大陸委員會",
         "datasets": 16,
-        "dataset_share": 0.001943,
+        "dataset_share": 0.001942,
         "official_token_count": 28716830,
-        "official_token_share": 0.004418,
+        "official_token_share": 0.004417,
         "ogdl_public_datasets": 13,
         "ogdl_public_tokens": 27459278,
         "all_size_bytes": 1284743343
@@ -599,9 +599,9 @@
       {
         "org_name": "國家通訊傳播委員會",
         "datasets": 236,
-        "dataset_share": 0.028662,
+        "dataset_share": 0.028644,
         "official_token_count": 28000832,
-        "official_token_share": 0.004308,
+        "official_token_share": 0.004307,
         "ogdl_public_datasets": 12,
         "ogdl_public_tokens": 1679656,
         "all_size_bytes": 1567167309
@@ -609,9 +609,9 @@
       {
         "org_name": "國立臺灣博物館",
         "datasets": 48,
-        "dataset_share": 0.005829,
+        "dataset_share": 0.005826,
         "official_token_count": 27029561,
-        "official_token_share": 0.004158,
+        "official_token_share": 0.004157,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1172496495
@@ -619,9 +619,9 @@
       {
         "org_name": "行政院人事行政總處",
         "datasets": 412,
-        "dataset_share": 0.050036,
+        "dataset_share": 0.050006,
         "official_token_count": 26977512,
-        "official_token_share": 0.00415,
+        "official_token_share": 0.004149,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1054573195
@@ -629,9 +629,9 @@
       {
         "org_name": "嘉義市",
         "datasets": 27,
-        "dataset_share": 0.003279,
+        "dataset_share": 0.003277,
         "official_token_count": 26391609,
-        "official_token_share": 0.00406,
+        "official_token_share": 0.004059,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1240370130
@@ -639,9 +639,9 @@
       {
         "org_name": "教育部",
         "datasets": 186,
-        "dataset_share": 0.022589,
+        "dataset_share": 0.022576,
         "official_token_count": 26003407,
-        "official_token_share": 0.004001,
+        "official_token_share": 0.003999,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 5121326693
@@ -651,7 +651,7 @@
         "datasets": 10,
         "dataset_share": 0.001214,
         "official_token_count": 25665010,
-        "official_token_share": 0.003949,
+        "official_token_share": 0.003947,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 6086082595
@@ -659,9 +659,9 @@
       {
         "org_name": "企劃處",
         "datasets": 19,
-        "dataset_share": 0.002308,
+        "dataset_share": 0.002306,
         "official_token_count": 23839092,
-        "official_token_share": 0.003668,
+        "official_token_share": 0.003667,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 727379456
@@ -669,9 +669,9 @@
       {
         "org_name": "文化部文化資產局",
         "datasets": 126,
-        "dataset_share": 0.015302,
+        "dataset_share": 0.015293,
         "official_token_count": 22538641,
-        "official_token_share": 0.003468,
+        "official_token_share": 0.003467,
         "ogdl_public_datasets": 12,
         "ogdl_public_tokens": 8051369,
         "all_size_bytes": 7805398690
@@ -679,9 +679,9 @@
       {
         "org_name": "海洋委員會海洋保育署",
         "datasets": 98,
-        "dataset_share": 0.011902,
+        "dataset_share": 0.011895,
         "official_token_count": 21219214,
-        "official_token_share": 0.003265,
+        "official_token_share": 0.003264,
         "ogdl_public_datasets": 79,
         "ogdl_public_tokens": 10351944,
         "all_size_bytes": 3676102605
@@ -691,7 +691,7 @@
         "datasets": 2,
         "dataset_share": 0.000243,
         "official_token_count": 21077661,
-        "official_token_share": 0.003243,
+        "official_token_share": 0.003242,
         "ogdl_public_datasets": 2,
         "ogdl_public_tokens": 21077661,
         "all_size_bytes": 1236963023
@@ -699,9 +699,9 @@
       {
         "org_name": "臺中市政府都市發展局",
         "datasets": 118,
-        "dataset_share": 0.014331,
+        "dataset_share": 0.014322,
         "official_token_count": 20170897,
-        "official_token_share": 0.003103,
+        "official_token_share": 0.003102,
         "ogdl_public_datasets": 118,
         "ogdl_public_tokens": 20170897,
         "all_size_bytes": 3638376583
@@ -709,9 +709,9 @@
       {
         "org_name": "客家委員會",
         "datasets": 162,
-        "dataset_share": 0.019675,
+        "dataset_share": 0.019663,
         "official_token_count": 20047365,
-        "official_token_share": 0.003084,
+        "official_token_share": 0.003083,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 351,
         "all_size_bytes": 5725386972
@@ -719,9 +719,9 @@
       {
         "org_name": "內政部國土管理署",
         "datasets": 37,
-        "dataset_share": 0.004494,
+        "dataset_share": 0.004491,
         "official_token_count": 19245638,
-        "official_token_share": 0.002961,
+        "official_token_share": 0.00296,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1940313557
@@ -731,7 +731,7 @@
         "datasets": 3,
         "dataset_share": 0.000364,
         "official_token_count": 18298705,
-        "official_token_share": 0.002815,
+        "official_token_share": 0.002814,
         "ogdl_public_datasets": 3,
         "ogdl_public_tokens": 18298705,
         "all_size_bytes": 1694697339
@@ -739,9 +739,9 @@
       {
         "org_name": "國立臺灣文學館",
         "datasets": 76,
-        "dataset_share": 0.00923,
+        "dataset_share": 0.009224,
         "official_token_count": 18263165,
-        "official_token_share": 0.00281,
+        "official_token_share": 0.002809,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 2943219,
         "all_size_bytes": 1339588485
@@ -749,27 +749,27 @@
       {
         "org_name": "新北市政府文化局",
         "datasets": 8,
-        "dataset_share": 0.000972,
+        "dataset_share": 0.000971,
         "official_token_count": 17248373,
-        "official_token_share": 0.002654,
+        "official_token_share": 0.002653,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 6916407618
       },
       {
         "org_name": "行政院",
-        "datasets": 33,
-        "dataset_share": 0.004008,
-        "official_token_count": 16502113,
-        "official_token_share": 0.002539,
+        "datasets": 34,
+        "dataset_share": 0.004127,
+        "official_token_count": 16802392,
+        "official_token_share": 0.002584,
         "ogdl_public_datasets": 31,
         "ogdl_public_tokens": 15990890,
-        "all_size_bytes": 41765942
+        "all_size_bytes": 51693942
       },
       {
         "org_name": "國立臺灣史前文化博物館",
         "datasets": 53,
-        "dataset_share": 0.006437,
+        "dataset_share": 0.006433,
         "official_token_count": 16369637,
         "official_token_share": 0.002518,
         "ogdl_public_datasets": 1,
@@ -779,17 +779,17 @@
       {
         "org_name": "數位發展部",
         "datasets": 82,
-        "dataset_share": 0.009959,
-        "official_token_count": 14506216,
+        "dataset_share": 0.009953,
+        "official_token_count": 14512446,
         "official_token_share": 0.002232,
         "ogdl_public_datasets": 78,
-        "ogdl_public_tokens": 10042085,
+        "ogdl_public_tokens": 10048315,
         "all_size_bytes": 1249900259
       },
       {
         "org_name": "國史館臺灣文獻館",
         "datasets": 6,
-        "dataset_share": 0.000729,
+        "dataset_share": 0.000728,
         "official_token_count": 14302353,
         "official_token_share": 0.0022,
         "ogdl_public_datasets": 0,
@@ -799,9 +799,9 @@
       {
         "org_name": "經濟部地質調查及礦業管理中心",
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "official_token_count": 13835141,
-        "official_token_share": 0.002129,
+        "official_token_share": 0.002128,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 32439396829
@@ -809,7 +809,7 @@
       {
         "org_name": "國家海洋研究院",
         "datasets": 128,
-        "dataset_share": 0.015545,
+        "dataset_share": 0.015536,
         "official_token_count": 13060024,
         "official_token_share": 0.002009,
         "ogdl_public_datasets": 127,
@@ -839,7 +839,7 @@
       {
         "org_name": "衛生福利部",
         "datasets": 44,
-        "dataset_share": 0.005344,
+        "dataset_share": 0.00534,
         "official_token_count": 12221624,
         "official_token_share": 0.00188,
         "ogdl_public_datasets": 18,
@@ -849,9 +849,9 @@
       {
         "org_name": "臺灣音樂館",
         "datasets": 31,
-        "dataset_share": 0.003765,
+        "dataset_share": 0.003763,
         "official_token_count": 11840809,
-        "official_token_share": 0.001822,
+        "official_token_share": 0.001821,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 2400508651
@@ -859,7 +859,7 @@
       {
         "org_name": "金融監督管理委員會",
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "official_token_count": 11714894,
         "official_token_share": 0.001802,
         "ogdl_public_datasets": 8,
@@ -869,9 +869,9 @@
       {
         "org_name": "臺北市選舉委員會",
         "datasets": 16,
-        "dataset_share": 0.001943,
+        "dataset_share": 0.001942,
         "official_token_count": 11282890,
-        "official_token_share": 0.001736,
+        "official_token_share": 0.001735,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1905693023
@@ -889,7 +889,7 @@
       {
         "org_name": "內政部國土測繪中心",
         "datasets": 70,
-        "dataset_share": 0.008501,
+        "dataset_share": 0.008496,
         "official_token_count": 10188239,
         "official_token_share": 0.001567,
         "ogdl_public_datasets": 1,
@@ -901,7 +901,7 @@
         "datasets": 7,
         "dataset_share": 0.00085,
         "official_token_count": 10067248,
-        "official_token_share": 0.001549,
+        "official_token_share": 0.001548,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1370680301
@@ -909,7 +909,7 @@
       {
         "org_name": "臺南市政府智慧發展中心",
         "datasets": 59,
-        "dataset_share": 0.007165,
+        "dataset_share": 0.007161,
         "official_token_count": 9957894,
         "official_token_share": 0.001532,
         "ogdl_public_datasets": 0,
@@ -919,9 +919,9 @@
       {
         "org_name": "警政署",
         "datasets": 46,
-        "dataset_share": 0.005587,
+        "dataset_share": 0.005583,
         "official_token_count": 9260613,
-        "official_token_share": 0.001425,
+        "official_token_share": 0.001424,
         "ogdl_public_datasets": 42,
         "ogdl_public_tokens": 1373576,
         "all_size_bytes": 775123851
@@ -929,7 +929,7 @@
       {
         "org_name": "群傳媒股份有限公司",
         "datasets": 168,
-        "dataset_share": 0.020403,
+        "dataset_share": 0.020391,
         "official_token_count": 9229759,
         "official_token_share": 0.00142,
         "ogdl_public_datasets": 0,
@@ -941,7 +941,7 @@
         "datasets": 3,
         "dataset_share": 0.000364,
         "official_token_count": 9150197,
-        "official_token_share": 0.001408,
+        "official_token_share": 0.001407,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 141469028
@@ -949,9 +949,9 @@
       {
         "org_name": "國立臺灣工藝研究發展中心",
         "datasets": 93,
-        "dataset_share": 0.011295,
+        "dataset_share": 0.011288,
         "official_token_count": 8923030,
-        "official_token_share": 0.001373,
+        "official_token_share": 0.001372,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 2948453645
@@ -959,7 +959,7 @@
       {
         "org_name": "臺南市選舉委員會",
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "official_token_count": 8359007,
         "official_token_share": 0.001286,
         "ogdl_public_datasets": 0,
@@ -969,7 +969,7 @@
       {
         "org_name": "宜蘭縣",
         "datasets": 19,
-        "dataset_share": 0.002308,
+        "dataset_share": 0.002306,
         "official_token_count": 8082174,
         "official_token_share": 0.001243,
         "ogdl_public_datasets": 0,
@@ -981,7 +981,7 @@
         "datasets": 2,
         "dataset_share": 0.000243,
         "official_token_count": 7978975,
-        "official_token_share": 0.001228,
+        "official_token_share": 0.001227,
         "ogdl_public_datasets": 2,
         "ogdl_public_tokens": 7978975,
         "all_size_bytes": 28023237
@@ -1001,7 +1001,7 @@
         "datasets": 2,
         "dataset_share": 0.000243,
         "official_token_count": 7693866,
-        "official_token_share": 0.001184,
+        "official_token_share": 0.001183,
         "ogdl_public_datasets": 2,
         "ogdl_public_tokens": 7693866,
         "all_size_bytes": 1421189815
@@ -1009,7 +1009,7 @@
       {
         "org_name": "財政部國庫署",
         "datasets": 28,
-        "dataset_share": 0.003401,
+        "dataset_share": 0.003398,
         "official_token_count": 7428909,
         "official_token_share": 0.001143,
         "ogdl_public_datasets": 22,
@@ -1019,7 +1019,7 @@
       {
         "org_name": "國立傳統藝術中心",
         "datasets": 56,
-        "dataset_share": 0.006801,
+        "dataset_share": 0.006797,
         "official_token_count": 7423428,
         "official_token_share": 0.001142,
         "ogdl_public_datasets": 1,
@@ -1029,7 +1029,7 @@
       {
         "org_name": "國家發展委員會檔案管理局",
         "datasets": 58,
-        "dataset_share": 0.007044,
+        "dataset_share": 0.00704,
         "official_token_count": 7404885,
         "official_token_share": 0.001139,
         "ogdl_public_datasets": 8,
@@ -1039,7 +1039,7 @@
       {
         "org_name": "臺中市政府主計處",
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "official_token_count": 7278768,
         "official_token_share": 0.00112,
         "ogdl_public_datasets": 1,
@@ -1059,9 +1059,9 @@
       {
         "org_name": "法務部",
         "datasets": 63,
-        "dataset_share": 0.007651,
+        "dataset_share": 0.007647,
         "official_token_count": 7146894,
-        "official_token_share": 0.0011,
+        "official_token_share": 0.001099,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 257262692
@@ -1069,9 +1069,9 @@
       {
         "org_name": "交通部航港局",
         "datasets": 33,
-        "dataset_share": 0.004008,
+        "dataset_share": 0.004005,
         "official_token_count": 7108702,
-        "official_token_share": 0.001094,
+        "official_token_share": 0.001093,
         "ogdl_public_datasets": 33,
         "ogdl_public_tokens": 7108702,
         "all_size_bytes": 2412283695
@@ -1079,9 +1079,9 @@
       {
         "org_name": "嘉義市政府環境保護局",
         "datasets": 8,
-        "dataset_share": 0.000972,
+        "dataset_share": 0.000971,
         "official_token_count": 6862296,
-        "official_token_share": 0.001056,
+        "official_token_share": 0.001055,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1099721804
@@ -1089,7 +1089,7 @@
       {
         "org_name": "交通部公路局",
         "datasets": 80,
-        "dataset_share": 0.009716,
+        "dataset_share": 0.00971,
         "official_token_count": 6722510,
         "official_token_share": 0.001034,
         "ogdl_public_datasets": 4,
@@ -1099,7 +1099,7 @@
       {
         "org_name": "國軍退除役官兵輔導委員會",
         "datasets": 33,
-        "dataset_share": 0.004008,
+        "dataset_share": 0.004005,
         "official_token_count": 6357566,
         "official_token_share": 0.000978,
         "ogdl_public_datasets": 0,
@@ -1121,7 +1121,7 @@
         "datasets": 2,
         "dataset_share": 0.000243,
         "official_token_count": 6179099,
-        "official_token_share": 0.000951,
+        "official_token_share": 0.00095,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 517374,
         "all_size_bytes": 2391291546
@@ -1131,7 +1131,7 @@
         "datasets": 7,
         "dataset_share": 0.00085,
         "official_token_count": 5976974,
-        "official_token_share": 0.00092,
+        "official_token_share": 0.000919,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 45577,
         "all_size_bytes": 2830226453
@@ -1151,7 +1151,7 @@
         "datasets": 2,
         "dataset_share": 0.000243,
         "official_token_count": 5939029,
-        "official_token_share": 0.000914,
+        "official_token_share": 0.000913,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 413906971
@@ -1161,7 +1161,7 @@
         "datasets": 10,
         "dataset_share": 0.001214,
         "official_token_count": 5898929,
-        "official_token_share": 0.000908,
+        "official_token_share": 0.000907,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1042590063
@@ -1169,7 +1169,7 @@
       {
         "org_name": "國立臺灣歷史博物館",
         "datasets": 51,
-        "dataset_share": 0.006194,
+        "dataset_share": 0.00619,
         "official_token_count": 5462172,
         "official_token_share": 0.00084,
         "ogdl_public_datasets": 10,
@@ -1179,7 +1179,7 @@
       {
         "org_name": "僑務委員會",
         "datasets": 6,
-        "dataset_share": 0.000729,
+        "dataset_share": 0.000728,
         "official_token_count": 5441707,
         "official_token_share": 0.000837,
         "ogdl_public_datasets": 0,
@@ -1191,7 +1191,7 @@
         "datasets": 10,
         "dataset_share": 0.001214,
         "official_token_count": 5412233,
-        "official_token_share": 0.000833,
+        "official_token_share": 0.000832,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 1536786130
@@ -1239,7 +1239,7 @@
       {
         "org_name": "文化部影視及流行音樂產業局",
         "datasets": 51,
-        "dataset_share": 0.006194,
+        "dataset_share": 0.00619,
         "official_token_count": 4876563,
         "official_token_share": 0.00075,
         "ogdl_public_datasets": 0,
@@ -1251,7 +1251,7 @@
         "datasets": 1,
         "dataset_share": 0.000121,
         "official_token_count": 4866368,
-        "official_token_share": 0.000749,
+        "official_token_share": 0.000748,
         "ogdl_public_datasets": 1,
         "ogdl_public_tokens": 4866368,
         "all_size_bytes": 150988279
@@ -1259,7 +1259,7 @@
       {
         "org_name": "屏東縣選舉委員會",
         "datasets": 15,
-        "dataset_share": 0.001822,
+        "dataset_share": 0.001821,
         "official_token_count": 4831985,
         "official_token_share": 0.000743,
         "ogdl_public_datasets": 0,
@@ -1269,9 +1269,9 @@
       {
         "org_name": "中央研究院",
         "datasets": 6,
-        "dataset_share": 0.000729,
+        "dataset_share": 0.000728,
         "official_token_count": 4794021,
-        "official_token_share": 0.000738,
+        "official_token_share": 0.000737,
         "ogdl_public_datasets": 0,
         "ogdl_public_tokens": 0,
         "all_size_bytes": 14072058
@@ -1288,14 +1288,14 @@
       }
     ],
     "others": {
-      "organization_count": 322,
-      "datasets": 1872,
-      "dataset_share": 0.22735,
-      "official_token_count": 242410562,
-      "official_token_share": 0.037295,
+      "organization_count": 323,
+      "datasets": 1876,
+      "dataset_share": 0.227698,
+      "official_token_count": 243908048,
+      "official_token_share": 0.037514,
       "ogdl_public_datasets": 604,
-      "ogdl_public_tokens": 71923854,
-      "all_size_bytes": 66833893607
+      "ogdl_public_tokens": 71923856,
+      "all_size_bytes": 66872086159
     }
   },
   "time_series": [
@@ -1328,10 +1328,10 @@
       "completeness": "full_catalog_with_resources",
       "datasets_total": 8234,
       "datasets_candidate_subset": null,
-      "datasets_detail_ok": 8232,
-      "datasets_detail_error": 2,
+      "datasets_detail_ok": null,
+      "datasets_detail_error": null,
       "allow_public_datasets": 1925,
-      "official_all_token_count": 6499864480,
+      "official_all_token_count": null,
       "candidate_subset_official_all_token_count": null,
       "candidate_subset_resource_count": null,
       "all_size_bytes": 346653271503,
@@ -1343,6 +1343,29 @@
         "odc-other": 1,
         "ogdl-1.0": 1925,
         "taic-sovereign-only": 6162
+      }
+    },
+    {
+      "snapshot_date": "2026-12-30",
+      "snapshot_at": "2026-12-29T23:59:03Z",
+      "completeness": "full_catalog_with_resources",
+      "datasets_total": 8239,
+      "datasets_candidate_subset": null,
+      "datasets_detail_ok": 8237,
+      "datasets_detail_error": 2,
+      "allow_public_datasets": 1925,
+      "official_all_token_count": 6501802454,
+      "candidate_subset_official_all_token_count": null,
+      "candidate_subset_resource_count": null,
+      "all_size_bytes": 346702341384,
+      "resources_total": 58660,
+      "license_counts": {
+        "cc-nd": 15,
+        "cc-other": 53,
+        "odc-odbl": 78,
+        "odc-other": 1,
+        "ogdl-1.0": 1925,
+        "taic-sovereign-only": 6167
       }
     }
   ],
@@ -1397,24 +1420,41 @@
         "resource_content_changed": 0,
         "resource_superseded": 0
       }
+    },
+    {
+      "snapshot_from": "2026-12-29",
+      "snapshot_to": "2026-12-30",
+      "comparability": "full_dataset_and_resource_catalog",
+      "snapshot_from_completeness": "full_catalog_with_resources",
+      "snapshot_to_completeness": "full_catalog_with_resources",
+      "counts": {
+        "dataset_added": 5,
+        "dataset_removed": 0,
+        "dataset_license_changed": 0,
+        "dataset_metadata_updated": 12,
+        "resource_added": 64,
+        "resource_removed": 12,
+        "resource_content_changed": 0,
+        "resource_superseded": 8
+      }
     }
   ],
   "local_lag": {
     "local_manifest_sha256": "38f9dc1a2c0d1c2a3022aeed3cb63ffb1cb39c582425efe9fab59203174c4d75",
-    "catalog_resources_total": 58616,
-    "catalog_official_tokens_total": 6499864480,
+    "catalog_resources_total": 58660,
+    "catalog_official_tokens_total": 6501802454,
     "catalog_resources_missing_token_count": 6,
     "local_files_total": 57744,
-    "matched_files_count": 57744,
+    "matched_files_count": 57724,
     "hash_mismatches_count": 0,
-    "missing_files_count": 872,
-    "missing_files_ratio": 0.014876,
-    "missing_official_token_count": 84459208,
+    "missing_files_count": 936,
+    "missing_files_ratio": 0.015956,
+    "missing_official_token_count": 87287352,
     "missing_resources_without_token_count": 1,
-    "missing_official_token_ratio": 0.012994,
-    "local_only_files_count": 0,
-    "local_superseded_count": 0,
-    "local_removed_count": 0,
+    "missing_official_token_ratio": 0.013425,
+    "local_only_files_count": 20,
+    "local_superseded_count": 8,
+    "local_removed_count": 12,
     "detail_fetch_pending_datasets": 0
   },
   "limitations": [
