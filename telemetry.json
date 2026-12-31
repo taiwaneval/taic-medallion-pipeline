@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-31",
-  "last_sync_at": "2026-12-31T00:12:49Z",
+  "as_of": "2027-01-01",
+  "last_sync_at": "2026-12-31T23:56:23Z",
   "provenance": {
-    "export_sha256": "005c5bc9ebb5a73f91c757c0f8d3aea5ac429c371a75f43232fb1a71cffb0289",
+    "export_sha256": "b9ed33ccf62dce19c484446064eda576c97048b8ec31eebaaccb0b79fe597c33",
     "sources": [
       {
         "snapshot_date": "2026-07-26",
@@ -27,11 +27,11 @@
         "record_count": 7134
       },
       {
-        "snapshot_date": "2026-12-31",
+        "snapshot_date": "2027-01-01",
         "source_name": "bronze/catalog",
         "completeness": "full_catalog_with_resources",
-        "sha256": "d13a65a903e35cf940e1c4564839c1ebeda600f54d586631e57b6a8160f701dc",
-        "export_sha256": "005c5bc9ebb5a73f91c757c0f8d3aea5ac429c371a75f43232fb1a71cffb0289",
+        "sha256": "363a90d91a7b8f4e49e60420a9abae2a72b8981d4034ca40fc676f911374f5cc",
+        "export_sha256": "b9ed33ccf62dce19c484446064eda576c97048b8ec31eebaaccb0b79fe597c33",
         "record_count": 8240,
         "resource_count": 58682
       }
@@ -54,13 +54,13 @@
   "artifacts": {
     "datasets.parquet": {
       "row_count": 8240,
-      "size_bytes": 3650495,
-      "sha256": "1c82ee8343474ff4e380198741ce87223553b503e6add0caaabcc4803b2816df"
+      "size_bytes": 3650496,
+      "sha256": "e02e1cf5e8a063862d9cabd5b53c9e7a194cda5c0658836a7a47deccf3f4c731"
     },
     "resources.parquet": {
       "row_count": 58702,
-      "size_bytes": 8272023,
-      "sha256": "aceeeb348d4c33544947e47a758235e6a3fc99e64f634cd45aaf225ebc786916"
+      "size_bytes": 8272029,
+      "sha256": "409f981f5ba3bf891622caffc665e502007cb8e94b4cbe5e87280b4849de4555"
     },
     "changes.parquet": {
       "row_count": 2625,
@@ -1300,77 +1300,8 @@
   },
   "time_series": [
     {
-      "snapshot_date": "2026-12-28",
-      "snapshot_at": "2026-12-27T22:42:02Z",
-      "completeness": "full_catalog_with_resources",
-      "datasets_total": 8232,
-      "datasets_candidate_subset": null,
-      "datasets_detail_ok": null,
-      "datasets_detail_error": null,
-      "allow_public_datasets": 1925,
-      "official_all_token_count": null,
-      "candidate_subset_official_all_token_count": null,
-      "candidate_subset_resource_count": null,
-      "all_size_bytes": 346192145320,
-      "resources_total": 58566,
-      "license_counts": {
-        "cc-nd": 15,
-        "cc-other": 53,
-        "odc-odbl": 78,
-        "odc-other": 1,
-        "ogdl-1.0": 1925,
-        "taic-sovereign-only": 6160
-      }
-    },
-    {
-      "snapshot_date": "2026-12-29",
-      "snapshot_at": "2026-12-29T02:07:27Z",
-      "completeness": "full_catalog_with_resources",
-      "datasets_total": 8234,
-      "datasets_candidate_subset": null,
-      "datasets_detail_ok": null,
-      "datasets_detail_error": null,
-      "allow_public_datasets": 1925,
-      "official_all_token_count": null,
-      "candidate_subset_official_all_token_count": null,
-      "candidate_subset_resource_count": null,
-      "all_size_bytes": 346653271503,
-      "resources_total": 58616,
-      "license_counts": {
-        "cc-nd": 15,
-        "cc-other": 53,
-        "odc-odbl": 78,
-        "odc-other": 1,
-        "ogdl-1.0": 1925,
-        "taic-sovereign-only": 6162
-      }
-    },
-    {
-      "snapshot_date": "2026-12-30",
-      "snapshot_at": "2026-12-29T23:59:03Z",
-      "completeness": "full_catalog_with_resources",
-      "datasets_total": 8239,
-      "datasets_candidate_subset": null,
-      "datasets_detail_ok": null,
-      "datasets_detail_error": null,
-      "allow_public_datasets": 1925,
-      "official_all_token_count": null,
-      "candidate_subset_official_all_token_count": null,
-      "candidate_subset_resource_count": null,
-      "all_size_bytes": 346702341384,
-      "resources_total": 58660,
-      "license_counts": {
-        "cc-nd": 15,
-        "cc-other": 53,
-        "odc-odbl": 78,
-        "odc-other": 1,
-        "ogdl-1.0": 1925,
-        "taic-sovereign-only": 6167
-      }
-    },
-    {
-      "snapshot_date": "2026-12-31",
-      "snapshot_at": "2026-12-31T00:12:49Z",
+      "snapshot_date": "2027-01-01",
+      "snapshot_at": "2026-12-31T23:56:23Z",
       "completeness": "full_catalog_with_resources",
       "datasets_total": 8240,
       "datasets_candidate_subset": null,

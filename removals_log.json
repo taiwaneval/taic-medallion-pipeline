@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-31",
-  "last_sync_at": "2026-12-31T00:12:49Z",
+  "as_of": "2027-01-01",
+  "last_sync_at": "2026-12-31T23:56:23Z",
   "sources": {
     "changes.parquet": {
       "row_count": 2625,
@@ -9,7 +9,7 @@
     },
     "datasets.parquet": {
       "row_count": 8240,
-      "sha256": "1c82ee8343474ff4e380198741ce87223553b503e6add0caaabcc4803b2816df",
+      "sha256": "e02e1cf5e8a063862d9cabd5b53c9e7a194cda5c0658836a7a47deccf3f4c731",
       "usage": "token_denominator_and_detail_fetch_errors_only"
     }
   },
@@ -6413,7 +6413,7 @@
       "license_category": "taic-sovereign-only",
       "allow_public": false,
       "detail_fetch_error": "http_404",
-      "detail_fetched_at": "2026-12-31T00:12:48Z"
+      "detail_fetched_at": "2026-12-31T23:56:22Z"
     },
     {
       "observation_type": "dataset_info_fetch_error",
@@ -6422,7 +6422,7 @@
       "license_category": "taic-sovereign-only",
       "allow_public": false,
       "detail_fetch_error": "http_404",
-      "detail_fetched_at": "2026-12-31T00:12:49Z"
+      "detail_fetched_at": "2026-12-31T23:56:23Z"
     }
   ],
   "limitations": [
