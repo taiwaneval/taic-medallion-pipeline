@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "as_of": "2027-01-01",
-  "last_sync_at": "2026-12-31T23:56:23Z",
+  "as_of": "2027-01-02",
+  "last_sync_at": "2027-01-02T00:19:50Z",
   "provenance": {
-    "export_sha256": "b9ed33ccf62dce19c484446064eda576c97048b8ec31eebaaccb0b79fe597c33",
+    "export_sha256": "f506b204f0cf2e411649e1a4b38bf1330b934e94318e6d74134cb2fa23a17f6f",
     "sources": [
       {
         "snapshot_date": "2026-07-26",
@@ -27,11 +27,11 @@
         "record_count": 7134
       },
       {
-        "snapshot_date": "2027-01-01",
+        "snapshot_date": "2027-01-02",
         "source_name": "bronze/catalog",
         "completeness": "full_catalog_with_resources",
-        "sha256": "363a90d91a7b8f4e49e60420a9abae2a72b8981d4034ca40fc676f911374f5cc",
-        "export_sha256": "b9ed33ccf62dce19c484446064eda576c97048b8ec31eebaaccb0b79fe597c33",
+        "sha256": "db21d39e23e9fbafebff0a89c7dbb0d67eb266ad2b46a0fe1fc3cf3b744f0015",
+        "export_sha256": "f506b204f0cf2e411649e1a4b38bf1330b934e94318e6d74134cb2fa23a17f6f",
         "record_count": 8240,
         "resource_count": 58682
       }
@@ -54,18 +54,18 @@
   "artifacts": {
     "datasets.parquet": {
       "row_count": 8240,
-      "size_bytes": 3650496,
-      "sha256": "e02e1cf5e8a063862d9cabd5b53c9e7a194cda5c0658836a7a47deccf3f4c731"
+      "size_bytes": 3651228,
+      "sha256": "dfc4db2c8f4605fe88fb5344a4363d1ce65f18a58147983f2aeaf9a7ad2cd85c"
     },
     "resources.parquet": {
       "row_count": 58702,
       "size_bytes": 8272029,
-      "sha256": "409f981f5ba3bf891622caffc665e502007cb8e94b4cbe5e87280b4849de4555"
+      "sha256": "d00a5308c4a45f9ddcba717fb2f4b00026ef7831db12aa6a7b6412f4797402ad"
     },
     "changes.parquet": {
-      "row_count": 2625,
-      "size_bytes": 240926,
-      "sha256": "6eb064dcf1342c17ddac71f8ff03c344bf06152528d7918058fcd39904f522dc"
+      "row_count": 2637,
+      "size_bytes": 241613,
+      "sha256": "43db92f32578a66e5e670b46b7334d86fff7eb6efd88a04b1b6ecb3d73018a0d"
     }
   },
   "denominators": {
@@ -1305,6 +1305,29 @@
       "completeness": "full_catalog_with_resources",
       "datasets_total": 8240,
       "datasets_candidate_subset": null,
+      "datasets_detail_ok": null,
+      "datasets_detail_error": null,
+      "allow_public_datasets": 1925,
+      "official_all_token_count": null,
+      "candidate_subset_official_all_token_count": null,
+      "candidate_subset_resource_count": null,
+      "all_size_bytes": 346848457189,
+      "resources_total": 58682,
+      "license_counts": {
+        "cc-nd": 15,
+        "cc-other": 53,
+        "odc-odbl": 78,
+        "odc-other": 1,
+        "ogdl-1.0": 1925,
+        "taic-sovereign-only": 6168
+      }
+    },
+    {
+      "snapshot_date": "2027-01-02",
+      "snapshot_at": "2027-01-02T00:19:50Z",
+      "completeness": "full_catalog_with_resources",
+      "datasets_total": 8240,
+      "datasets_candidate_subset": null,
       "datasets_detail_ok": 8238,
       "datasets_detail_error": 2,
       "allow_public_datasets": 1925,
@@ -1404,6 +1427,23 @@
         "dataset_license_changed": 0,
         "dataset_metadata_updated": 2,
         "resource_added": 22,
+        "resource_removed": 0,
+        "resource_content_changed": 0,
+        "resource_superseded": 0
+      }
+    },
+    {
+      "snapshot_from": "2027-01-01",
+      "snapshot_to": "2027-01-02",
+      "comparability": "full_dataset_and_resource_catalog",
+      "snapshot_from_completeness": "full_catalog_with_resources",
+      "snapshot_to_completeness": "full_catalog_with_resources",
+      "counts": {
+        "dataset_added": 0,
+        "dataset_removed": 0,
+        "dataset_license_changed": 0,
+        "dataset_metadata_updated": 12,
+        "resource_added": 0,
         "resource_removed": 0,
         "resource_content_changed": 0,
         "resource_superseded": 0
